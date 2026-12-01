@@ -107,5 +107,27 @@
     ],
     "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. Il rapporto finale indica le schede da ripassare.",
     "stato": "pronto"
+  },
+  {
+    "slug": "viaggio-in-italia",
+    "titolo": "Viaggio in Italia",
+    "disciplina": "Geografia",
+    "classe": "1ª",
+    "argomento": "Paesaggi e patrimonio dell'Italia",
+    "genere": "Viaggio con Google Earth",
+    "durata": "60-90 minuti, divisibile in due lezioni",
+    "sintesi": "La classe prepara una guida per una classe gemellata di Lisbona attraversando otto tappe, da Venezia all'Etna. Colloca ogni meta sulla carta muta, la esplora dal vero con Google Earth, misura distanze e altitudini con il righello e scrive per ogni tappa un consiglio da turista responsabile.",
+    "attivita": [
+      "Collocare le mete sulla carta muta, con punteggio in base alla distanza in chilometri",
+      "Osservare i luoghi in Google Earth e misurare distanze e altitudini",
+      "Ricostruire cause ed effetti (acqua alta, frane, abbandono e recupero, rischio vulcanico) e scegliere comportamenti responsabili"
+    ],
+    "obiettivi": [
+      "Orientarsi sulla carta dell'Italia e usare la scala",
+      "Leggere i paesaggi naturali e antropici dall'alto e in 3D",
+      "Collegare patrimonio, rischi naturali e attività umane"
+    ],
+    "valutazione": "Punteggio su base 50: ogni tappa vale 10 punti (carta 2, misura 2, collegamenti 3, consiglio 3). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato. Il resoconto finale indica le tappe da ripassare.",
+    "stato": "pronto"
   }
 ]
