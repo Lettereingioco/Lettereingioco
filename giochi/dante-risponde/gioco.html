@@ -173,6 +173,8 @@ body.glossall .gi{display:inline}
 .zinfo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--rosso);border-radius:8px;padding:12px 14px;margin-top:10px}
 .zinfo h3{margin:0 0 4px;font-family:var(--f-display);font-weight:400;font-size:1.4rem;color:var(--rosso)}
 .zinfo p{margin:0 0 8px}
+.punteggio{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--oro);border-radius:8px;padding:10px 14px;margin:0 0 14px}
+.punteggio p{margin:0}.punteggio .dett{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--paper);padding:7px 14px;border-radius:999px;font-size:.85rem;max-width:calc(100% - 32px)}
 
 @media (max-width:860px){
@@ -293,7 +295,7 @@ body.glossall .gi{display:inline}
   <h3>Strumenti</h3>
   <ul>
     <li><b>Mappa dell'aldilà</b>: lo schema dell'universo dantesco con nove zone da toccare; ogni zona rimanda a una domanda.</li>
-    <li><b>Prova su tre livelli</b>. Base: abbinare otto personaggi al loro ruolo. Intermedio: ordinare otto tappe della vita e rispondere a quattro domande a scelta multipla. Avanzato: due scritture (un contrappasso per oggi; un'intervista impossibile a un personaggio) con lista di autovalutazione.</li>
+    <li><b>Prova su tre livelli</b>. Base: abbinare otto personaggi al loro ruolo. Intermedio: ordinare otto tappe della vita e rispondere a quattro domande a scelta multipla. Avanzato: due scritture (un contrappasso per oggi; un'intervista impossibile a un personaggio) con lista di autovalutazione. Il punteggio è su base 50: base 16 punti (2 per ogni abbinamento giusto al primo tentativo, 1 dopo un errore), intermedio 20 (linea del tempo fino a 8, domande 3 ciascuna), avanzato 14 in autovalutazione (lista di controllo e lunghezza del testo). Livelli: sotto 30 non ancora raggiunto; da 30 base (voto 6); da 40 intermedio; 50 avanzato.</li>
   </ul>
   <h3>Tempi e organizzazione</h3>
   <ul>
@@ -455,7 +457,7 @@ const PROVA={
 
 /* ============================== STATO ============================== */
 const KEY="dante-risponde-v1";
-const FRESH=()=>({explored:{}, gloss:{}, log:[], cur:"vita", showAll:false, match:{}, ord:[], mid:{}, drafts:{a:"",b:""}, tab:"base"});
+const FRESH=()=>({explored:{}, gloss:{}, log:[], cur:"vita", showAll:false, match:{}, ord:[], mid:{}, drafts:{a:"",b:""}, tab:"base", matchErr:{}, ordErr:0, checks:{}});
 let S=FRESH();
 try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(FRESH(), JSON.parse(raw)); }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(Object.assign({},S,{log:S.log.slice(-60)}))); }catch(e){} }
@@ -619,6 +621,26 @@ function showZone(id){ const z=ZONES.find(x=>x.id===id); if(!z) return;
   const q=QMAP[z.q];
   $("#zinfo").innerHTML=`<h3>${esc(z.t)}</h3><p>${esc(z.x)}</p><button type="button" class="pbtn" data-askzone="${z.q}">Chiedi a Dante: «${esc(q.q)}»</button>`; }
 
+/* ============================== PUNTEGGIO (base 50) ============================== */
+function punteggio(){
+  const base=PROVA.base.reduce((t,p)=>t+(S.match[p[0]]?((S.matchErr[p[0]]||0)?1:2):0),0);
+  const ordine=S.ord.length===PROVA.order.length?Math.max(2,8-2*S.ordErr):0;
+  const dom=Object.entries(S.mid).filter(([i,v])=>PROVA.mid[i].ok===v).length*3;
+  /* A: 5 voci della lista + 2 punti per un testo di almeno 400 caratteri; B: 4 voci + 3 punti. Totale 14 */
+  const advA=[1,2,3,4,5].filter(n=>S.checks["ca"+n]).length+((S.drafts.a||"").trim().length>=400?2:0);
+  const advB=[1,2,3,4].filter(n=>S.checks["cb"+n]).length+((S.drafts.b||"").trim().length>=400?3:0);
+  const adv=advA+advB;
+  return {base, mid:ordine+dom, adv, tot:base+ordine+dom+adv};
+}
+function livello(t){
+  if(t>=50) return ["Livello avanzato","Fino alle stelle del Paradiso"];
+  if(t>=40) return ["Livello intermedio","In cima al Purgatorio"];
+  if(t>=30) return ["Livello base (voto 6)","Fuori dall'Inferno"];
+  return ["Livello non ancora raggiunto","Ancora nella selva"];
+}
+function scoreHTML(){ const p=punteggio(), [l,t]=livello(p.tot);
+  return `<div class="punteggio" id="score"><p><b>Punteggio: ${p.tot}/50</b> · ${l} · <i>${t}</i></p><p class="dett">Base ${p.base}/16 · Intermedio ${p.mid}/20 · Avanzato ${p.adv}/14 (autovalutazione)</p></div>`; }
+function updScore(){ const s=$("#score"); if(s) s.outerHTML=scoreHTML(); }
 /* ============================== PROVA ============================== */
 let selOld=null;
 function renderProva(){
@@ -648,14 +670,15 @@ function renderProva(){
     <div class="task"><h3>A. Un contrappasso per oggi</h3>
      <p>Immagina di accompagnare Dante in un nuovo cerchio dell'Inferno, dedicato a un comportamento sbagliato di oggi (per esempio chi spreca il cibo, chi inquina, chi diffonde notizie false). Scrivi 8-10 righe: descrivi il luogo, la pena e spiega perché quella pena corrisponde al peccato. Non prendere in giro persone reali.</p>
      <label for="draftA" class="lv">Il tuo testo</label><textarea id="draftA" data-draft="a" placeholder="Scendemmo ancora, e Virgilio mi disse…">${esc(S.drafts.a)}</textarea>
-     <ul class="check"><li><label><input type="checkbox" id="ca1"> Il peccato è chiaro</label></li><li><label><input type="checkbox" id="ca2"> La pena corrisponde al peccato, per somiglianza o per contrasto</label></li><li><label><input type="checkbox" id="ca3"> Descrivo il luogo con almeno due dettagli</label></li><li><label><input type="checkbox" id="ca4"> Racconto in prima persona, come Dante</label></li><li><label><input type="checkbox" id="ca5"> Non nomino persone reali</label></li></ul>
+     <ul class="check"><li><label><input type="checkbox" id="ca1" data-chk="ca1" ${S.checks.ca1?"checked":""}> Il peccato è chiaro</label></li><li><label><input type="checkbox" id="ca2" data-chk="ca2" ${S.checks.ca2?"checked":""}> La pena corrisponde al peccato, per somiglianza o per contrasto</label></li><li><label><input type="checkbox" id="ca3" data-chk="ca3" ${S.checks.ca3?"checked":""}> Descrivo il luogo con almeno due dettagli</label></li><li><label><input type="checkbox" id="ca4" data-chk="ca4" ${S.checks.ca4?"checked":""}> Racconto in prima persona, come Dante</label></li><li><label><input type="checkbox" id="ca5" data-chk="ca5" ${S.checks.ca5?"checked":""}> Non nomino persone reali</label></li></ul>
      <div class="row"><button type="button" class="sbtn" data-copy="a">Copia il testo</button>${SAMPLE?`<button type="button" class="pbtn" data-review="a">Fallo leggere a Dante</button>`:""}</div><div id="revA"></div></div>
     <div class="task"><h3>B. Intervista impossibile</h3>
      <p>Scegli un personaggio della Commedia (Francesca, Ulisse, Virgilio, Beatrice, Cacciaguida o un altro). Scrivi quattro domande e le sue risposte, usando ciò che hai scoperto. Almeno una domanda deve riguardare il luogo dell'aldilà in cui si trova e il motivo.</p>
      <label for="draftB" class="lv">La tua intervista</label><textarea id="draftB" data-draft="b" placeholder="Domanda: …&#10;Risposta: …">${esc(S.drafts.b)}</textarea>
-     <ul class="check"><li><label><input type="checkbox" id="cb1"> Quattro domande e quattro risposte</label></li><li><label><input type="checkbox" id="cb2"> Spiego dove si trova il personaggio e perché</label></li><li><label><input type="checkbox" id="cb3"> Le informazioni sono corrette</label></li><li><label><input type="checkbox" id="cb4"> Il personaggio parla in prima persona</label></li></ul>
+     <ul class="check"><li><label><input type="checkbox" id="cb1" data-chk="cb1" ${S.checks.cb1?"checked":""}> Quattro domande e quattro risposte</label></li><li><label><input type="checkbox" id="cb2" data-chk="cb2" ${S.checks.cb2?"checked":""}> Spiego dove si trova il personaggio e perché</label></li><li><label><input type="checkbox" id="cb3" data-chk="cb3" ${S.checks.cb3?"checked":""}> Le informazioni sono corrette</label></li><li><label><input type="checkbox" id="cb4" data-chk="cb4" ${S.checks.cb4?"checked":""}> Il personaggio parla in prima persona</label></li></ul>
      <div class="row"><button type="button" class="sbtn" data-copy="b">Copia il testo</button>${SAMPLE?`<button type="button" class="pbtn" data-review="b">Fallo leggere a Dante</button>`:""}</div><div id="revB"></div></div>`;
   }
+  b.insertAdjacentHTML("afterbegin",scoreHTML());
 }
 async function review(which){ const txt=(S.drafts[which]||"").trim(), out=$(which==="a"?"#revA":"#revB");
   if(txt.length<40){ out.innerHTML=`<p class="fb">Scrivi qualche riga in più, poi riprova.</p>`; return; }
@@ -694,12 +717,12 @@ document.addEventListener("click",e=>{
   if(t.dataset.old!==undefined){ selOld= selOld===t.dataset.old?null:t.dataset.old; renderProva(); return; }
   if(t.dataset.new!==undefined){ if(!selOld){ toast("Prima tocca un personaggio"); return; }
     const pair=PROVA.base.find(p=>p[0]===selOld);
-    if(pair[1]===t.dataset.new){ S.match[selOld]=t.dataset.new; selOld=null; save(); renderProva(); } else { t.classList.add("bad"); setTimeout(()=>t.classList.remove("bad"),400); } return; }
+    if(pair[1]===t.dataset.new){ S.match[selOld]=t.dataset.new; selOld=null; save(); renderProva(); } else { S.matchErr[selOld]=(S.matchErr[selOld]||0)+1; save(); t.classList.add("bad"); setTimeout(()=>t.classList.remove("bad"),400); } return; }
   if(t.dataset.ord!==undefined){ const i=+t.dataset.ord;
     if(i===S.ord.length){ S.ord.push(i); save(); renderProva(); if(S.ord.length===PROVA.order.length) toast("Linea del tempo completa"); }
-    else { t.classList.add("bad"); toast("Non è la tappa successiva: la sequenza ricomincia"); setTimeout(()=>{ S.ord=[]; save(); renderProva(); },450); } return; }
+    else { S.ordErr++; t.classList.add("bad"); toast("Non è la tappa successiva: la sequenza ricomincia"); setTimeout(()=>{ S.ord=[]; save(); renderProva(); },450); } return; }
   if(t.dataset.mq!==undefined){ S.mid[t.dataset.mq]=+t.dataset.mo; save(); renderProva(); return; }
-  if(t.dataset.reset){ if(t.dataset.reset==="match"){ S.match={}; selOld=null; } else { S.mid={}; S.ord=[]; } save(); renderProva(); return; }
+  if(t.dataset.reset){ if(t.dataset.reset==="match"){ S.match={}; S.matchErr={}; selOld=null; } else { S.mid={}; S.ord=[]; S.ordErr=0; } save(); renderProva(); return; }
   if(t.dataset.copy){ copyText(S.drafts[t.dataset.copy]||""); return; }
   if(t.dataset.review){ review(t.dataset.review); return; }
 });
@@ -707,7 +730,8 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){ $("#pop").hidden=true; closeSheets(); return; }
   const zg=e.target.closest&&e.target.closest(".zone"); if(zg&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); showZone(zg.dataset.zone); }
 });
-document.addEventListener("input",e=>{ const d=e.target.dataset&&e.target.dataset.draft; if(d){ S.drafts[d]=e.target.value; save(); } });
+document.addEventListener("input",e=>{ const d=e.target.dataset&&e.target.dataset.draft; if(d){ S.drafts[d]=e.target.value; save(); updScore(); } });
+document.addEventListener("change",e=>{ const c=e.target.dataset&&e.target.dataset.chk; if(c){ S.checks[c]=e.target.checked; save(); updScore(); } });
 function copyText(s){ try{ navigator.clipboard.writeText(s).then(()=>toast("Copiato"),()=>toast("Seleziona il testo e copialo a mano")); }catch(e){ toast("Seleziona il testo e copialo a mano"); } }
 $("#askForm").addEventListener("submit",e=>{ e.preventDefault(); const v=$("#askIn").value.trim(); if(!v||busy) return; $("#askIn").value=""; if(SAMPLE) askFree(v); else askLocal(v); });
 function applyShowAll(){ document.body.classList.toggle("glossall",S.showAll); $("#bGlossAll").setAttribute("aria-pressed",S.showAll); }
