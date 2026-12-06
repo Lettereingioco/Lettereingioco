@@ -212,3 +212,7 @@ p { margin: 0 0 1em; max-width: var(--misura); }
 .tipo-gioco { display: inline-flex; align-items: center; gap: 0.35rem; margin: -0.3rem 0 0.7rem; padding: 0.15rem 0.6rem 0.15rem 0.35rem; border-radius: 999px; background: var(--matita-chiara); color: var(--inchiostro); font-size: 0.9rem; font-weight: 700; }
 .tipo-gioco .tipo { width: 1.1rem; height: 1.1rem; }
 .legenda-pedina { margin-top: 0.6rem !important; }
+/* Ricerca nel catalogo (compare dai 12 giochi in su) */
+.ricerca { margin: 0 0 1.2rem; max-width: 36rem; }
+.ricerca label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+.ricerca input { width: 100%; font: inherit; padding: 0.7rem 1rem; border: 2px solid var(--inchiostro); border-radius: 999px; background: #fff; color: var(--testo); }

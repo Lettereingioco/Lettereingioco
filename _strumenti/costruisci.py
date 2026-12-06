@@ -15,6 +15,7 @@ SCHEDE = json.loads((RADICE / "_strumenti" / "schede.json").read_text(encoding="
 SOGLIE = [("sotto 30", "non ancora raggiunto"), ("da 30", "base (voto 6)"), ("da 40", "intermedio"), ("50", "avanzato")]
 ANNO = 2026
 DISCIPLINE = ["Storia", "Italiano", "Geografia"]
+SOGLIA_RICERCA = 12  # la barra di ricerca compare quando i giochi pubblicati sono almeno tanti
 EMAIL_CONTATTO = ""  # da inserire: indirizzo personale per i contatti
 NEWSLETTER = "https://lettereingioco.substack.com/subscribe"
 LICENZA_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it"
@@ -152,7 +153,9 @@ def legenda():
 
 def scheda_catalogo(g):
     stato = '' if pronto(g) else '<span class="stato">In arrivo</span>'
-    return f"""<li class="scheda" data-disciplina="{escape(g["disciplina"])}">
+    testo = " ".join([g["titolo"], g["argomento"], g["sintesi"], g["disciplina"], "classe " + g["classe"],
+                      TIPI.get(g.get("tipo", ""), ("",))[0], " ".join(g.get("attivita", []))])
+    return f"""<li class="scheda" data-disciplina="{escape(g["disciplina"])}" data-testo="{escape(testo.lower())}">
   <span class="emblema">{ICONE.get(g["disciplina"], "")}</span>
   <h3><a href="giochi/{g["slug"]}/index.html">{escape(g["titolo"])}</a>{stato}</h3>
   <p class="dati">{dati_gioco(g)}. {escape(g["argomento"])}.</p>
@@ -165,6 +168,9 @@ def scheda_catalogo(g):
 def home():
     filtri = '<button type="button" class="filtro" aria-pressed="true" data-filtro="tutti">Tutti</button>' + "".join(
         f'<button type="button" class="filtro" aria-pressed="false" data-filtro="{d}">{d}</button>' for d in DISCIPLINE)
+    ricerca = ('<div class="ricerca"><label for="cerca">Cerca un gioco</label>'
+               '<input type="search" id="cerca" placeholder="Parola chiave: autore, epoca, luogo, tipo di gioco…" autocomplete="off"></div>'
+               if len(GIOCHI) >= SOGLIA_RICERCA else "")
     corpo = f"""
 <section class="apertura">
   <div class="contenitore">
@@ -186,6 +192,7 @@ def home():
       <h2 id="titolo-giochi">I giochi</h2>
       <p>Ogni gioco ha una scheda didattica con classe, obiettivi, durata e modalità di valutazione.</p>
     </div>
+    {ricerca}
     <fieldset class="filtri">
       <legend>Mostra i giochi di</legend>
       {filtri}
@@ -224,17 +231,28 @@ def home():
   var bottoni = document.querySelectorAll('.filtro');
   var schede = document.querySelectorAll('.scheda');
   var vuoto = document.getElementById('nessun-gioco');
+  var cerca = document.getElementById('cerca');
+  var filtro = 'tutti';
+  function norma(t) {{ return (t || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); }}
+  function aggiorna() {{
+    var parole = norma(cerca ? cerca.value : '').split(/\\s+/).filter(Boolean), visibili = 0;
+    schede.forEach(function (s) {{
+      var testo = norma(s.getAttribute('data-testo'));
+      var mostra = (filtro === 'tutti' || s.getAttribute('data-disciplina') === filtro)
+        && parole.every(function (p) {{ return testo.indexOf(p) !== -1; }});
+      s.hidden = !mostra; if (mostra) visibili++;
+    }});
+    vuoto.textContent = parole.length ? 'Nessun gioco corrisponde alla ricerca: prova con un altro termine.' : 'Il primo gioco di questa disciplina è in preparazione.';
+    vuoto.hidden = visibili > 0;
+  }}
   bottoni.forEach(function (b) {{
     b.addEventListener('click', function () {{
-      var f = b.getAttribute('data-filtro'), visibili = 0;
+      filtro = b.getAttribute('data-filtro');
       bottoni.forEach(function (x) {{ x.setAttribute('aria-pressed', String(x === b)); }});
-      schede.forEach(function (s) {{
-        var mostra = f === 'tutti' || s.getAttribute('data-disciplina') === f;
-        s.hidden = !mostra; if (mostra) visibili++;
-      }});
-      vuoto.hidden = visibili > 0;
+      aggiorna();
     }});
   }});
+  if (cerca) cerca.addEventListener('input', aggiorna);
 }})();
 </script>
 """
