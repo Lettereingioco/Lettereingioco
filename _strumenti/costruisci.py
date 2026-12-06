@@ -21,8 +21,8 @@ NEWSLETTER = "https://lettereingioco.substack.com/subscribe"
 LICENZA_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it"
 
 ICONE = {
-    "Storia": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-    "Italiano": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3-1 11-11-2-2L5 17l-1 3zM14 6l2-2 4 4-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    "Storia": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="2.6" rx="1" fill="currentColor"/><rect x="4" y="19.4" width="16" height="2.6" rx="1" fill="currentColor"/><path d="M6.6 4.6c0 4.6 4.2 5.6 4.2 7.4s-4.2 2.8-4.2 7.4M17.4 4.6c0 4.6-4.2 5.6-4.2 7.4s4.2 2.8 4.2 7.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.6 7.4h6.8L12 10.8zM8 19.4c.6-2.6 2.2-3.9 4-4.3 1.8.4 3.4 1.7 4 4.3z" fill="currentColor"/><path d="M12 10.8v4.3" stroke="currentColor" stroke-width=".8" stroke-dasharray="1 1"/></svg>',
+    "Italiano": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2.5C14.5 3 9.6 7.4 7.6 14.2l2.2 2.2C16.6 14.4 21 9.5 21 2.5z" fill="currentColor"/><path d="M21 2.5L4 19.5" stroke="#fff" stroke-width="1"/><path d="M8.7 15.3L3.6 20.4M3.6 20.4l-.9 1.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13.5 8l2.3.4M11.5 10.6l2.4.3M16 5.6l2 .4" stroke="#fff" stroke-width=".9" stroke-linecap="round"/></svg>',
     "Geografia": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>',
 }
 # Tipi di gioco: quando ne esce uno nuovo, si aggiunge qui e si indica "tipo" in giochi.json. La legenda si aggiorna da sola.
@@ -143,7 +143,7 @@ def tabellone():
 def legenda():
     usati = [k for k in TIPI if any(g.get("tipo") == k for g in GIOCHI)]
     disc = "".join(f'<li data-disciplina="{d}">{ICONE[d]}<span><b>{n}</b>: {d}</span></li>'
-                   for d, n in [("Storia", "Clessidra"), ("Italiano", "Penna"), ("Geografia", "Bussola")])
+                   for d, n in [("Storia", "Clessidra"), ("Italiano", "Penna d’oca"), ("Geografia", "Bussola")])
     tipi = "".join(f'<li>{TIPI[k][2]}<span><b>{TIPI[k][0]}</b>: {TIPI[k][1]}</span></li>' for k in usati)
     return ('<div class="legenda"><p class="legenda-titolo">Disciplina</p><ul>' + disc + '</ul>'
             + '<p class="legenda-titolo">Tipo di gioco</p><ul class="legenda-tipi">' + tipi + '</ul>'
