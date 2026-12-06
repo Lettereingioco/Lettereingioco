@@ -158,6 +158,8 @@ body.glossall .gi{display:inline}
 .opt{border:1px solid var(--line);background:var(--vellum);border-radius:8px;padding:7px 10px;text-align:left}
 .opt.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
 .opt.no{border-color:var(--no);color:var(--no)}
+.punteggio{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:0 0 14px}
+.punteggio p{margin:0}.punteggio .dett{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
 .fb{margin-top:8px;font-size:.93rem}
 .fb b{color:var(--ok)}
 .fb b.no{color:var(--no)}
@@ -219,7 +221,7 @@ body.glossall .gi{display:inline}
       </div>
       <p class="lbl">Scegli un percorso</p>
       <ul class="topics" id="topics"></ul>
-      <button class="sidebtn" type="button" data-open="bottega">Bottega della lingua<small>Esercizi su tre livelli</small></button>
+      <button class="sidebtn" type="button" data-open="bottega">Bottega della lingua<small>Esercizi su tre livelli, punteggio su 50</small></button>
     </aside>
 
     <section class="chat" aria-label="Dialogo con Cecco">
@@ -311,6 +313,7 @@ body.glossall .gi{display:inline}
     <li><b>Base</b>: abbinare otto parole antiche al significato di oggi.</li>
     <li><b>Intermedio</b>: sei domande sui fenomeni della lingua antica (congiuntivo «io fosse», condizionale senese in -arei, forme senza dittongo, possessivo «mie», parole che cambiano significato).</li>
     <li><b>Avanzato</b>: due prove di scrittura, «La mia S'i' fosse» e «Rispondi per le rime a Cecco», con una lista di autovalutazione.</li>
+    <li><b>Punteggio su base 50</b>, sempre visibile in cima alla Bottega: base 16 punti (2 per ogni abbinamento giusto al primo tentativo, 1 dopo un errore); intermedio 18 punti (3 per ogni risposta esatta); avanzato 16 punti in autovalutazione (prova A: 1 punto per ogni voce della lista e 3 punti per un testo di almeno 300 caratteri; prova B: 1 punto per ogni voce e 4 punti per una risposta di almeno 120 caratteri). Sotto 30 livello non ancora raggiunto; da 30 livello base (voto 6); da 40 livello intermedio; 50 livello avanzato. La parte avanzata è un'autovalutazione: conviene che chi insegna legga i testi e confermi le voci spuntate.</li>
   </ul>
   <h3>Dopo l'attività</h3>
   <ul>
@@ -499,7 +502,7 @@ const BOT = {
 
 /* ===================== STATO ===================== */
 const KEY="cecco-ciance-v1";
-const FRESH = () => ({explored:{}, gloss:{}, log:[], cur:"vita", showAll:false, match:{}, mid:{}, drafts:{a:"",b:""}, tab:"base"});
+const FRESH = () => ({explored:{}, gloss:{}, log:[], cur:"vita", showAll:false, match:{}, mid:{}, drafts:{a:"",b:""}, tab:"base", matchErr:{}, checks:{}});
 let S = FRESH();
 try{ const raw=localStorage.getItem(KEY); if(raw){ S=Object.assign(S, JSON.parse(raw)); } }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(Object.assign({},S,{log:S.log.slice(-60)}))); }catch(e){} }
@@ -674,6 +677,18 @@ function askLocal(text){
 /* ===================== BOTTEGA ===================== */
 let selOld=null;
 function shuffle(a,seed){ const r=a.slice(); let s=seed; for(let i=r.length-1;i>0;i--){ s=(s*9301+49297)%233280; const j=Math.floor(s/233280*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; }
+function punteggio(){
+  const base=BOT.base.reduce((t,p)=>t+(S.match[p[0]]?((S.matchErr[p[0]]||0)?1:2):0),0);
+  const mid=Object.entries(S.mid).filter(([i,v])=>BOT.mid[i].ok===v).length*3;
+  /* A: 5 voci + 3 punti se almeno 300 caratteri; B: 4 voci + 4 punti se almeno 120 caratteri. Totale 16 */
+  const advA=[1,2,3,4,5].filter(n=>S.checks["ca"+n]).length+((S.drafts.a||"").trim().length>=300?3:0);
+  const advB=[1,2,3,4].filter(n=>S.checks["cb"+n]).length+((S.drafts.b||"").trim().length>=120?4:0);
+  return {base, mid, adv:advA+advB, tot:base+mid+advA+advB};
+}
+function livello(t){ if(t>=50) return ["Livello avanzato","Degno della tenzone"]; if(t>=40) return ["Livello intermedio","Penna per le rime"]; if(t>=30) return ["Livello base (voto 6)","Orecchio per il Duecento"]; return ["Livello non ancora raggiunto","Lingua ancora acerba"]; }
+function scoreHTML(){ const p=punteggio(), [l,t]=livello(p.tot);
+  return `<div class="punteggio" id="score"><p><b>Punteggio: ${p.tot}/50</b> · ${l} · <i>${t}</i></p><p class="dett">Base ${p.base}/16 · Intermedio ${p.mid}/18 · Avanzato ${p.adv}/16 (autovalutazione)</p></div>`; }
+function updScore(){ const s=$("#score"); if(s) s.outerHTML=scoreHTML(); }
 function renderBottega(){
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.tab===S.tab));
   const b=$("#botBody");
@@ -701,7 +716,7 @@ function renderBottega(){
       <p>Scrivi 6-8 versi che comincino con «Se io fossi…», in italiano di oggi. Segui la scala di Cecco: dal più grande al più piccolo, con un finale a sorpresa. Poi riscrivi almeno tre parole in forma antica, aiutandoti con il glossario (fosse, i', foco…).</p>
       <label for="draftA" class="lv">Il tuo testo</label>
       <textarea id="draftA" data-draft="a" placeholder="Se io fossi…">${esc(S.drafts.a)}</textarea>
-      <ul class="check"><li><label><input type="checkbox" id="ca1"> Ho usato l'anafora «Se io fossi»</label></li><li><label><input type="checkbox" id="ca2"> Vado dal grande al piccolo</label></li><li><label><input type="checkbox" id="ca3"> C'è un finale a sorpresa</label></li><li><label><input type="checkbox" id="ca4"> Ho usato almeno tre forme antiche</label></li><li><label><input type="checkbox" id="ca5"> Non prendo in giro persone reali</label></li></ul>
+      <ul class="check"><li><label><input type="checkbox" id="ca1" data-chk="ca1" ${S.checks.ca1?"checked":""}> Ho usato l'anafora «Se io fossi»</label></li><li><label><input type="checkbox" id="ca2" data-chk="ca2" ${S.checks.ca2?"checked":""}> Vado dal grande al piccolo</label></li><li><label><input type="checkbox" id="ca3" data-chk="ca3" ${S.checks.ca3?"checked":""}> C'è un finale a sorpresa</label></li><li><label><input type="checkbox" id="ca4" data-chk="ca4" ${S.checks.ca4?"checked":""}> Ho usato almeno tre forme antiche</label></li><li><label><input type="checkbox" id="ca5" data-chk="ca5" ${S.checks.ca5?"checked":""}> Non prendo in giro persone reali</label></li></ul>
       <div class="row"><button type="button" class="sbtn" data-copy="a">Copia il testo</button>${SAMPLE?`<button type="button" class="pbtn" data-review="a">Fallo leggere a Cecco</button>`:""}</div><div id="revA"></div></div>
     <div class="task"><h3>B. Rispondi per le rime a Cecco</h3>
       <p>Cecco ti ha mandato questa quartina:</p>
@@ -709,9 +724,10 @@ function renderBottega(){
       <p>Rispondigli con quattro versi che finiscano con le stesse rime, nello stesso ordine: <b>-ano, -anti, -anti, -ano</b>. Puoi scrivere in italiano di oggi o imitare la lingua di Cecco.</p>
       <label for="draftB" class="lv">La tua risposta</label>
       <textarea id="draftB" data-draft="b" placeholder="O Cecco, …">${esc(S.drafts.b)}</textarea>
-      <ul class="check"><li><label><input type="checkbox" id="cb1"> Rime nello schema ABBA: -ano, -anti, -anti, -ano</label></li><li><label><input type="checkbox" id="cb2"> Rispondo all'accusa di Cecco (la lingua strana)</label></li><li><label><input type="checkbox" id="cb3"> Uso un'arma di Cecco: iperbole, paragone, ripresa delle sue parole</label></li><li><label><input type="checkbox" id="cb4"> Tono scherzoso, senza offese vere</label></li></ul>
+      <ul class="check"><li><label><input type="checkbox" id="cb1" data-chk="cb1" ${S.checks.cb1?"checked":""}> Rime nello schema ABBA: -ano, -anti, -anti, -ano</label></li><li><label><input type="checkbox" id="cb2" data-chk="cb2" ${S.checks.cb2?"checked":""}> Rispondo all'accusa di Cecco (la lingua strana)</label></li><li><label><input type="checkbox" id="cb3" data-chk="cb3" ${S.checks.cb3?"checked":""}> Uso un'arma di Cecco: iperbole, paragone, ripresa delle sue parole</label></li><li><label><input type="checkbox" id="cb4" data-chk="cb4" ${S.checks.cb4?"checked":""}> Tono scherzoso, senza offese vere</label></li></ul>
       <div class="row"><button type="button" class="sbtn" data-copy="b">Copia il testo</button>${SAMPLE?`<button type="button" class="pbtn" data-review="b">Fallo leggere a Cecco</button>`:""}</div><div id="revB"></div></div>`;
   }
+  b.insertAdjacentHTML("afterbegin",scoreHTML());
 }
 async function review(which){
   const txt=(S.drafts[which]||"").trim(); const out=$(which==="a"?"#revA":"#revB");
@@ -762,18 +778,19 @@ document.addEventListener("click",e=>{
     if(!selOld){ toast("Prima tocca una parola di Cecco"); return; }
     const pair=BOT.base.find(p=>p[0]===selOld);
     if(pair[1]===t.dataset.new){ S.match[selOld]=t.dataset.new; selOld=null; save(); renderBottega(); }
-    else { t.classList.add("bad"); setTimeout(()=>t.classList.remove("bad"),400); }
+    else { S.matchErr[selOld]=(S.matchErr[selOld]||0)+1; save(); t.classList.add("bad"); setTimeout(()=>t.classList.remove("bad"),400); }
     return;
   }
   if(t.dataset.mq!==undefined){ S.mid[t.dataset.mq]=+t.dataset.mo; save(); renderBottega(); return; }
-  if(t.dataset.reset){ if(t.dataset.reset==="match"){S.match={};selOld=null;} else S.mid={}; save(); renderBottega(); return; }
+  if(t.dataset.reset){ if(t.dataset.reset==="match"){S.match={};S.matchErr={};selOld=null;} else S.mid={}; save(); renderBottega(); return; }
   if(t.dataset.copy){ copyText(S.drafts[t.dataset.copy]||""); return; }
   if(t.dataset.review){ review(t.dataset.review); return; }
 });
 function copyText(s){
   try{ navigator.clipboard.writeText(s).then(()=>toast("Copiato"),()=>toast("Seleziona il testo e copialo a mano")); }catch(e){ toast("Seleziona il testo e copialo a mano"); }
 }
-document.addEventListener("input",e=>{ const d=e.target.dataset && e.target.dataset.draft; if(d){ S.drafts[d]=e.target.value; save(); } });
+document.addEventListener("input",e=>{ const d=e.target.dataset && e.target.dataset.draft; if(d){ S.drafts[d]=e.target.value; save(); updScore(); } });
+document.addEventListener("change",e=>{ const c=e.target.dataset&&e.target.dataset.chk; if(c){ S.checks[c]=e.target.checked; save(); updScore(); } });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("#pop").hidden=true; closeSheets(); } });
 $("#askForm").addEventListener("submit",e=>{
   e.preventDefault(); const v=$("#askIn").value.trim(); if(!v||busy) return; $("#askIn").value="";

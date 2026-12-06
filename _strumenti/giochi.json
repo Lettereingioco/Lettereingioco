@@ -44,6 +44,28 @@
     "stato": "pronto"
   },
   {
+    "slug": "la-gazzetta-delle-nazioni",
+    "titolo": "La Gazzetta delle Nazioni",
+    "disciplina": "Storia",
+    "classe": "2ª",
+    "argomento": "L'Europa delle Nazioni nel Seicento",
+    "genere": "Avventura giornalistica",
+    "durata": "Circa 60 minuti, divisibile in due lezioni",
+    "sintesi": "La classe è corrispondente di una gazzetta stampata a Venezia e attraversa otto missioni dal 1618 al 1689: dalla Defenestrazione di Praga alla Gloriosa rivoluzione, passando per Galileo, la pace di Vestfalia, l'assedio di Vienna e la Versailles di Luigi XIV.",
+    "attivita": [
+      "Raccogliere notizie da persone, documenti e luoghi in otto città europee",
+      "Ordinare catene di cause ed effetti e classificare le informazioni del taccuino",
+      "Rispondere al direttore con previsioni e commenti, confrontando le scelte con la storia"
+    ],
+    "obiettivi": [
+      "Ricostruire guerre, rivoluzioni e paci del Seicento europeo",
+      "Confrontare la monarchia assoluta francese e quella parlamentare inglese",
+      "Collegare scienza, arte e potere nell'età del Barocco"
+    ],
+    "valutazione": "Punteggio su base 50: 7 punti per missione (esplorazione 1, parte prima 3/2/1, parte seconda 3), riportati a 50. Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato. Il bilancio finale indica le pagine da ripassare.",
+    "stato": "pronto"
+  },
+  {
     "slug": "ciance-con-cecco",
     "titolo": "Ciance con Cecco",
     "disciplina": "Italiano",
@@ -61,7 +83,7 @@
       "Conoscere un autore della letteratura delle origini",
       "Riflettere sull'evoluzione della lingua italiana"
     ],
-    "valutazione": "Bottega della lingua con esercizi su tre livelli: base (abbinamenti), intermedio (fenomeni della lingua antica), avanzato (prove di scrittura con autovalutazione).",
+    "valutazione": "Punteggio su base 50 nella Bottega della lingua: base 16 (abbinamenti), intermedio 18 (domande sui fenomeni della lingua antica), avanzato 16 in autovalutazione (due prove di scrittura con lista di controllo). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato.",
     "stato": "pronto"
   },
   {
