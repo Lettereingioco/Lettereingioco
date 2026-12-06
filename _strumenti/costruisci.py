@@ -49,8 +49,13 @@ def icona_tipo(g):
 PEDINA = ('<svg class="pedina" viewBox="0 0 30 40" aria-hidden="true"><ellipse cx="15" cy="37" rx="12" ry="3" fill="#000" opacity=".18"/>'
           '<path d="M15 3a6 6 0 0 1 3.6 10.8c2.6 1.6 3.4 4 3.4 6.2h-2.4l3.4 13H7l3.4-13H8c0-2.2.8-4.6 3.4-6.2A6 6 0 0 1 15 3z" fill="#c2372e" stroke="#7c1f19" stroke-width="1.2"/>'
           '<ellipse cx="12.8" cy="8" rx="1.8" ry="2.4" fill="#fff" opacity=".45"/></svg>')
-DADO = ('<svg class="dado" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="7" fill="#fff" stroke="#1e4636" stroke-width="2.5"/>'
-        + "".join(f'<circle cx="{x}" cy="{y}" r="3.3" fill="#1e4636"/>' for x, y in [(12,12),(28,12),(20,20),(12,28),(28,28)]) + '</svg>')
+PUNTI_DADO = {1: [(20,20)], 2: [(12,12),(28,28)], 3: [(12,12),(20,20),(28,28)], 4: [(12,12),(28,12),(12,28),(28,28)],
+              5: [(12,12),(28,12),(20,20),(12,28),(28,28)], 6: [(12,11),(28,11),(12,20),(28,20),(12,29),(28,29)]}
+def dado(n):
+    return ('<svg class="dado" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="7" fill="#fff" stroke="#1e4636" stroke-width="2.5"/>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="3.3" fill="#1e4636"/>' for x, y in PUNTI_DADO[n]) + '</svg>')
+DADO = ('<button type="button" class="lancia" id="lancia"><span class="lancia-testo">Lancia i dadi ed esplora un gioco</span>'
+        '<span class="lancia-dadi">' + dado(5) + dado(2) + '</span></button>')
 OCA = ('<svg class="oca" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" '
        'd="M3 22c0-4 4-7 10-7h9c3 0 5-2 5-5V7c0-3 2-5 5-5 2 0 4 1 4 3l3 1-3 2v5c0 9-5 15-14 15H9c-3 0-6-2-6-6z"/></svg>')
 MARCHIO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="5" fill="#1e4636"/>'
@@ -138,7 +143,7 @@ def tabellone():
             caselle.append(f'<li class="casella libera" {pos} aria-hidden="true"><span class="numero">{n}</span></li>')
     return ('<figure class="tabellone"><div class="plancia">' + DADO + '<ol class="caselle" aria-label="I giochi pubblicati">'
             + "".join(caselle)
-            + '</ol></div><figcaption>Ogni casella è un gioco. Ne arriva uno nuovo ogni due settimane.</figcaption>'
+            + '</ol></div><figcaption id="lancia-esito" aria-live="polite">Ogni casella è un gioco. Ne arriva uno nuovo ogni due settimane.</figcaption>'
             + legenda()
             + '</figure>')
 
@@ -256,6 +261,58 @@ def home():
     }});
   }});
   if (cerca) cerca.addEventListener('input', aggiorna);
+}})();
+</script>
+
+<script>
+(function () {{
+  var bottone = document.getElementById('lancia');
+  if (!bottone) return;
+  var esito = document.getElementById('lancia-esito');
+  var dadi = bottone.querySelectorAll('.dado');
+  var caselle = Array.prototype.slice.call(document.querySelectorAll('.casella.gioco'));
+  var pedina = document.querySelector('.caselle .pedina');
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PUNTI = {{"1": [[20, 20]], "2": [[12, 12], [28, 28]], "3": [[12, 12], [20, 20], [28, 28]], "4": [[12, 12], [28, 12], [12, 28], [28, 28]], "5": [[12, 12], [28, 12], [20, 20], [12, 28], [28, 28]], "6": [[12, 11], [28, 11], [12, 20], [28, 20], [12, 29], [28, 29]]}};
+  function faccia(d, n) {{
+    d.querySelectorAll('circle').forEach(function (c) {{ c.remove(); }});
+    PUNTI[n].forEach(function (p) {{
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', '3.3'); c.setAttribute('fill', '#1e4636');
+      d.appendChild(c);
+    }});
+  }}
+  window.addEventListener('pageshow', function () {{ bottone.disabled = false; }});
+  function caso() {{ return 1 + Math.floor(Math.random() * 6); }}
+  bottone.addEventListener('click', function () {{
+    if (bottone.disabled || !caselle.length) return;
+    bottone.disabled = true;
+    var a = caso(), b = caso(), somma = a + b;
+    var partenza = Math.max(0, caselle.findIndex(function (c) {{ return c.contains(pedina); }}));
+    var arrivo = (partenza + somma) % caselle.length;
+    if (arrivo === partenza) arrivo = (arrivo + 1) % caselle.length;
+    var link = caselle[arrivo].querySelector('a');
+    function vai() {{
+      esito.innerHTML = ''; var forte = document.createElement('strong'); esito.appendChild(forte); forte.textContent = 'È uscito ' + a + ' + ' + b + ' = ' + somma + ': si va a ' + link.textContent + '.';
+      caselle[arrivo].classList.add('scelta');
+      setTimeout(function () {{ window.location.href = link.getAttribute('href'); }}, calmo ? 600 : 1300);
+    }}
+    if (calmo) {{ faccia(dadi[0], a); faccia(dadi[1], b); if (pedina) caselle[arrivo].appendChild(pedina); vai(); return; }}
+    bottone.classList.add('rotola');
+    var giri = 0, t = setInterval(function () {{
+      faccia(dadi[0], caso()); faccia(dadi[1], caso());
+      if (++giri >= 9) {{
+        clearInterval(t); faccia(dadi[0], a); faccia(dadi[1], b); bottone.classList.remove('rotola');
+        var passo = 0, i = partenza, passi = (arrivo - partenza + caselle.length) % caselle.length || caselle.length;
+        var m = setInterval(function () {{
+          i = (i + 1) % caselle.length;
+          if (pedina) caselle[i].appendChild(pedina);
+          caselle[i].classList.add('tocco'); setTimeout(function (c) {{ c.classList.remove('tocco'); }}, 220, caselle[i]);
+          if (++passo >= passi) {{ clearInterval(m); vai(); }}
+        }}, 230);
+      }}
+    }}, 90);
+  }});
 }})();
 </script>
 """
