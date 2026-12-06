@@ -19,6 +19,16 @@ EMAIL_CONTATTO = ""  # da inserire: indirizzo personale per i contatti
 NEWSLETTER = "https://lettereingioco.substack.com/subscribe"
 LICENZA_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it"
 
+ICONE = {
+    "Storia": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    "Italiano": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3-1 11-11-2-2L5 17l-1 3zM14 6l2-2 4 4-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    "Geografia": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>',
+}
+PEDINA = ('<svg class="pedina" viewBox="0 0 30 40" aria-hidden="true"><ellipse cx="15" cy="37" rx="12" ry="3" fill="#000" opacity=".18"/>'
+          '<path d="M15 3a6 6 0 0 1 3.6 10.8c2.6 1.6 3.4 4 3.4 6.2h-2.4l3.4 13H7l3.4-13H8c0-2.2.8-4.6 3.4-6.2A6 6 0 0 1 15 3z" fill="#c2372e" stroke="#7c1f19" stroke-width="1.2"/>'
+          '<ellipse cx="12.8" cy="8" rx="1.8" ry="2.4" fill="#fff" opacity=".45"/></svg>')
+DADO = ('<svg class="dado" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="7" fill="#fff" stroke="#1e4636" stroke-width="2.5"/>'
+        + "".join(f'<circle cx="{x}" cy="{y}" r="3.3" fill="#1e4636"/>' for x, y in [(12,12),(28,12),(20,20),(12,28),(28,28)]) + '</svg>')
 OCA = ('<svg class="oca" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" '
        'd="M3 22c0-4 4-7 10-7h9c3 0 5-2 5-5V7c0-3 2-5 5-5 2 0 4 1 4 3l3 1-3 2v5c0 9-5 15-14 15H9c-3 0-6-2-6-6z"/></svg>')
 MARCHIO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="5" fill="#1e4636"/>'
@@ -90,27 +100,29 @@ def dati_gioco(g):
 
 def tabellone():
     caselle = []
+    ultimo = min(len(GIOCHI), 14) - 1
     for i in range(15):
         n = i + 1
         riga, col = i // 5 + 1, (i % 5) + 1 if (i // 5) % 2 == 0 else 5 - (i % 5)
         pos = f'style="--r:{riga};--c:{col}"'
         if i < len(GIOCHI) and i < 14:
             g = GIOCHI[i]
-            caselle.append(f'<li class="casella gioco" {pos}><span class="numero">{n}</span>'
-                           f'<a href="giochi/{g["slug"]}/index.html">{escape(g["titolo"])}</a></li>')
+            pedina = PEDINA if i == ultimo else ""
+            caselle.append(f'<li class="casella gioco" data-disciplina="{escape(g["disciplina"])}" {pos}><span class="numero">{n}</span>'
+                           f'{ICONE.get(g["disciplina"], "")}<a href="giochi/{g["slug"]}/index.html">{escape(g["titolo"])}</a>{pedina}</li>')
         elif n == 15:
-            caselle.append(f'<li class="casella arrivo" {pos}><span class="numero">{n}</span><span>e poi altre caselle</span></li>')
+            caselle.append(f'<li class="casella arrivo" {pos}><span class="numero">{n}</span><span>Arrivo: altri giochi in viaggio</span></li>')
         else:
-            oca = OCA if n in (5, 9, 14) else ""
-            caselle.append(f'<li class="casella libera" {pos} aria-hidden="true"><span class="numero">{n}</span>{oca}</li>')
-    return ('<figure class="tabellone"><ol class="caselle" aria-label="I giochi pubblicati">'
+            caselle.append(f'<li class="casella libera" {pos} aria-hidden="true"><span class="numero">{n}</span></li>')
+    return ('<figure class="tabellone"><div class="plancia">' + DADO + '<ol class="caselle" aria-label="I giochi pubblicati">'
             + "".join(caselle)
-            + '</ol><figcaption>Ogni casella è un gioco. Ne arriva uno nuovo ogni settimana.</figcaption></figure>')
+            + '</ol></div><figcaption>Ogni casella è un gioco: la pedina segna l\'ultimo arrivato. Ne arriva uno nuovo ogni settimana.</figcaption></figure>')
 
 
 def scheda_catalogo(g):
     stato = '' if pronto(g) else '<span class="stato">In arrivo</span>'
     return f"""<li class="scheda" data-disciplina="{escape(g["disciplina"])}">
+  <span class="emblema">{ICONE.get(g["disciplina"], "")}</span>
   <h3><a href="giochi/{g["slug"]}/index.html">{escape(g["titolo"])}</a>{stato}</h3>
   <p class="dati">{dati_gioco(g)}. {escape(g["argomento"])}.</p>
   <p>{escape(g["sintesi"])}</p>
@@ -127,7 +139,6 @@ def home():
     <div>
       <h1>Giochi per l'ora di Lettere, pronti da portare in classe</h1>
       <p class="sottotitolo">Avventure di storia, dialoghi con gli autori, indagini sui generi letterari. Sono gratuiti, si giocano nel browser oppure si scaricano per Google Classroom e funzionano anche senza connessione.</p>
-      <p>Li progetta Giorgio Guerra, docente di Lettere e formatore, con l'aiuto dell'intelligenza artificiale e una revisione didattica di ogni scena.</p>
       <div class="azioni">
         <a class="pulsante" href="#giochi">Sfoglia i giochi</a>
         <a class="pulsante secondario" href="#in-classe">Come si usano in classe</a>
@@ -158,12 +169,12 @@ def home():
   <div class="contenitore">
     <div class="intro">
       <h2 id="titolo-classe">Come si usano in classe</h2>
-      <p>Bastano una LIM o un computer ogni due persone. Una partita dura in genere una lezione, e si può dividere in due.</p>
+      <p>Bastano la LIM o un computer o un tablet ogni due persone. Una partita dura in genere una lezione, e si può dividere in due.</p>
     </div>
     <ol class="passi">
       <li><h3>Scegli il gioco</h3><p>Leggi la scheda didattica e prova la prima scena da sola o da solo: bastano cinque minuti.</p></li>
       <li><h3>Organizza la classe</h3><p>Funziona bene a coppie, con due ruoli: chi legge e chi decide. In alternativa si gioca tutti insieme alla LIM.</p></li>
-      <li><h3>Chiudi con il punteggio</h3><p>La schermata finale dà un punteggio su base 50 con tre livelli e indica le pagine del manuale da ripassare.</p></li>
+      <li><h3>Chiudi con il punteggio</h3><p>La schermata finale dà un punteggio su base 50 con tre livelli e indica gli argomenti da ripassare.</p></li>
     </ol>
   </div>
 </section>
@@ -313,9 +324,9 @@ def chi_sono():
 <article class="pagina">
   <div class="contenitore contenuto">
     <h1>Chi sono</h1>
-    <p class="sottotitolo">Sono Giorgio Guerra, insegno Lettere nella scuola secondaria di primo grado e da oltre dieci anni mi occupo di formazione docenti.</p>
-    <p>Lavoro con gli ambiti territoriali e gli Uffici scolastici di Lombardia e Liguria, e insegno nei percorsi abilitanti per docenti dell'Università Cattolica di Brescia. Mi occupo di didattica per competenze, gestione della classe e uso delle nuove tecnologie, compresa l'intelligenza artificiale.</p>
-    <p>Sono autore della grammatica <i>Siamo parole</i>, sono stato autore di prove INVALSI e collaboro con l'editoria scolastica per i manuali di italiano e geografia.</p>
+    <p class="sottotitolo">Sono Giorgio Guerra, insegno Lettere nella scuola secondaria di primo grado e da quindici anni mi occupo di formazione docenti a vario livello per diversi ambiti territoriali e Uffici Scolastici Regionali.</p>
+    <p>Insegno Didattica dell'Italiano nei percorsi abilitanti per docenti dell'Università Cattolica di Brescia. Mi occupo in particolare di didattica per competenze, di data literacy e prove standardizzate di comprensione del testo, di gestione della classe e di uso delle nuove tecnologie nella didattica, compresa l'intelligenza artificiale. Sono stato autore INVALSI per le prove di comprensione del testo di grado 8.</p>
+    <p>Sono autore di testi di scolastica per Rizzoli per la secondaria di I grado: sono coautore dell'antologia <i>Quante storie</i> e autore unico della grammatica <i>Siamo parole</i>; nel 2027 è in uscita un testo dedicato alla competenza di comprensione del testo in ottica INVALSI.</p>
     <h2>Come nascono i giochi</h2>
     <p>Ogni gioco parte da un argomento del programma e da un obiettivo preciso. L'intelligenza artificiale mi aiuta a scrivere il codice, le scene e i personaggi; io progetto la struttura didattica, verifico date e fatti e controllo che ogni attività si possa risolvere con quello che la classe ha trovato giocando.</p>
     <p>Quando chi gioca sbaglia, la storia prosegue comunque come è andata davvero: la spiegazione dell'errore è il momento in cui si impara.</p>
