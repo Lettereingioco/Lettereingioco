@@ -135,7 +135,7 @@ def tabellone():
             caselle.append(f'<li class="casella libera" {pos} aria-hidden="true"><span class="numero">{n}</span></li>')
     return ('<figure class="tabellone"><div class="plancia">' + DADO + '<ol class="caselle" aria-label="I giochi pubblicati">'
             + "".join(caselle)
-            + '</ol></div><figcaption>Ogni casella è un gioco. Ne arriva uno nuovo ogni settimana.</figcaption>'
+            + '</ol></div><figcaption>Ogni casella è un gioco. Ne arriva uno nuovo ogni due settimane.</figcaption>'
             + legenda()
             + '</figure>')
 
@@ -220,8 +220,8 @@ def home():
 
 <section class="newsletter" aria-labelledby="titolo-newsletter">
   <div class="contenitore">
-    <h2 id="titolo-newsletter">Un gioco nuovo ogni settimana</h2>
-    <p>Con la newsletter della domenica ricevi il gioco della settimana, un'idea per usarlo in classe e il prompt con cui è nato. La prima uscita è il 17 gennaio 2027.</p>
+    <h2 id="titolo-newsletter">Un gioco nuovo ogni due settimane</h2>
+    <p>Una domenica sì e una no, la newsletter ti porta il gioco nuovo, un'idea per usarlo in classe e il prompt con cui è nato. La prima uscita è il 17 gennaio 2027.</p>
     <a class="pulsante" href="{NEWSLETTER}" target="_blank" rel="noopener">Iscriviti alla newsletter</a>
   </div>
 </section>
