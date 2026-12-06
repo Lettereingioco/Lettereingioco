@@ -11,6 +11,8 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 GIOCHI = json.loads((RADICE / "_strumenti" / "giochi.json").read_text(encoding="utf-8"))
+SCHEDE = json.loads((RADICE / "_strumenti" / "schede.json").read_text(encoding="utf-8"))
+SOGLIE = [("sotto 30", "non ancora raggiunto"), ("da 30", "base (voto 6)"), ("da 40", "intermedio"), ("50", "avanzato")]
 ANNO = 2026
 DISCIPLINE = ["Storia", "Italiano", "Geografia"]
 EMAIL_CONTATTO = ""  # da inserire: indirizzo personale per i contatti
@@ -196,6 +198,71 @@ def home():
     return pagina("", "Giochi didattici gratuiti per italiano, storia e geografia nella scuola secondaria di primo grado, pronti da usare in classe o su Google Classroom.", corpo, 0, "giochi")
 
 
+def blocchi_scheda(g, sc, h="h3"):
+    """Le voci del modello di scheda didattica, in quattro blocchi."""
+    def lista(v, tag="ul"):
+        return f"<{tag}>" + "".join(f"<li>{escape(x)}</li>" for x in v) + f"</{tag}>"
+    def dl(righe):
+        return '<dl class="scheda-didattica">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in righe if v) + "</dl>"
+    classe = f'{escape(g["disciplina"])}, classe {escape(g["classe"])}' + (f' ({escape(sc["unita"])})' if sc.get("unita") else "")
+    b1 = dl([("Titolo", escape(g["titolo"])), ("Disciplina e classe", classe), ("Argomento", escape(g["argomento"])),
+             ("Tipo di gioco", escape(g["genere"])), ("In breve", escape(g["sintesi"])), ("Durata", escape(g.get("durata", "")))])
+    trag = (f'<p class="nota">{escape(sc["fonte_traguardi"])}</p>' + lista([f"«{t}»" for t in sc["traguardi"]])) if sc.get("traguardi") else ""
+    b2 = dl([("Traguardi di competenza", trag), ("Obiettivi di apprendimento", lista(sc.get("obiettivi") or g["obiettivi"])),
+             ("Prerequisiti", escape(sc.get("prerequisiti", ""))), ("Competenze trasversali", escape(sc.get("trasversali", "")))])
+    fasi = "<ol>" + "".join(f"<li><em>{escape(f)}, {escape(t)}.</em> {escape(d)}</li>" for f, t, d in sc.get("svolgimento", [])) + "</ol>"
+    b3 = dl([("Che cosa si fa", lista(g["attivita"])), ("Materiali", escape(sc.get("materiali", ""))),
+             ("Organizzazione", escape(sc.get("organizzazione", ""))), ("Svolgimento", fasi if sc.get("svolgimento") else ""),
+             ("Inclusione", escape(sc.get("inclusione", "")))])
+    titoli = sc.get("titoli") or ["", "", "", ""]
+    tab = ('<table class="livelli"><thead><tr><th>Punteggio su 50</th><th>Livello</th><th>Titolo nel gioco</th></tr></thead><tbody>'
+           + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{escape(t)}</td></tr>" for (a, b), t in zip(SOGLIE, titoli)) + "</tbody></table>")
+    b4 = dl([("Valutazione", escape(g.get("valutazione", ""))), ("Livelli", tab), ("Dopo il gioco", escape(sc.get("dopo", ""))),
+             ("Riferimenti", escape(sc.get("riferimenti", "")))])
+    return (f'<{h}>1. Carta d\'identità</{h}>{b1}<{h}>2. Progettazione</{h}>{b2}'
+            f'<{h}>3. In classe</{h}>{b3}<{h}>4. Valutazione e dopo</{h}>{b4}')
+
+
+def pagina_scheda(g):
+    """Versione da stampare (due facciate A4), da cui si ricava il PDF."""
+    sc = SCHEDE.get(g["slug"], {})
+    return f"""<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scheda didattica · {escape(g["titolo"])}</title>
+<style>
+@font-face{{font-family:"Young Serif";src:url("../../assets/fonts/young-serif-latin-400-normal.woff2") format("woff2")}}
+@font-face{{font-family:"Atkinson Hyperlegible";src:url("../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2")}}
+@font-face{{font-family:"Atkinson Hyperlegible";font-weight:700;src:url("../../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2")}}
+@font-face{{font-family:"Atkinson Hyperlegible";font-style:italic;src:url("../../assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2")}}
+@page{{size:A4;margin:14mm 15mm 14mm 15mm}}
+:root{{--ink:#1e4636;--testo:#1f2a24;--grigio:#56665c;--riga:#d6e6d9}}
+body{{margin:0;font:9.6pt/1.38 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--testo);background:#fff}}
+main{{max-width:180mm;margin:0 auto;padding:8mm 0}}
+@media print{{main{{padding:0}}}}
+.testa{{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:3mm;color:var(--grigio);font-size:8.5pt}}
+.testa b{{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--ink);font-size:11pt}}
+h1{{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--ink);font-size:21pt;line-height:1.1;margin:0 0 1mm}}
+.sotto{{margin:0 0 3mm;color:var(--grigio)}}
+h3{{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--ink);font-size:12pt;margin:3.5mm 0 1.2mm;break-after:avoid}}
+dl{{display:grid;grid-template-columns:34mm 1fr;gap:1mm 4mm;margin:0;padding:1.5mm 0;border-top:1px solid var(--riga)}}
+dt{{font-weight:700;color:var(--ink)}} dd{{margin:0}}
+dl > *{{break-inside:avoid}}
+ul,ol{{margin:0;padding-left:4.5mm}} li{{margin-bottom:.4mm}}
+.nota{{color:var(--grigio);font-size:8.5pt;margin:0 0 .5mm}}
+table.livelli{{border-collapse:collapse;width:100%}} .livelli th,.livelli td{{text-align:left;padding:.6mm 2mm .6mm 0;border-bottom:1px solid var(--riga)}}
+.livelli th{{font-size:8.5pt;color:var(--grigio);font-weight:400}}
+.piede{{margin-top:4mm;padding-top:2mm;border-top:1px solid var(--riga);font-size:8.5pt;color:var(--grigio)}}
+a{{color:var(--ink)}}
+</style></head><body><main>
+<div class="testa"><b>Lettere in gioco</b><span>Scheda didattica · lettereingioco.it</span></div>
+<h1>{escape(g["titolo"])}</h1>
+<p class="sotto">{escape(g["disciplina"])}, classe {escape(g["classe"])} · {escape(g["argomento"])}</p>
+{blocchi_scheda(g, sc)}
+<p class="piede">Gioco ideato da Giorgio Guerra e realizzato con l'aiuto di Claude (Anthropic). Licenza CC BY-NC-SA 4.0: si può usare e adattare citando l'autore, senza scopi commerciali, condividendo le modifiche con la stessa licenza. Gratis su lettereingioco.it/giochi/{g["slug"]}/</p>
+</main></body></html>
+"""
+
+
 def pagina_gioco(g):
     def lista(v):
         return "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in v) + "</ul>"
@@ -207,6 +274,11 @@ def pagina_gioco(g):
     if g.get("valutazione"):
         righe.append(("Valutazione", escape(g["valutazione"])))
     scheda = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in righe)
+    if g["slug"] in SCHEDE:
+        corpo_scheda = (blocchi_scheda(g, SCHEDE[g["slug"]])
+                        + '<p class="azioni"><a class="pulsante secondario" href="scheda.pdf" download>Scarica la scheda (PDF, 2 pagine)</a></p>')
+    else:
+        corpo_scheda = f'<dl class="scheda-didattica">{scheda}</dl>'
     if pronto(g):
         azioni = (f'<a class="pulsante" href="gioco.html">Gioca nel browser</a>'
                   f'<a class="pulsante secondario" href="gioco.html" download="{g["slug"]}.html">Scarica per Classroom</a>')
@@ -225,7 +297,7 @@ def pagina_gioco(g):
     <div class="azioni">{azioni}</div>
     {nota}
     <h2>Scheda didattica</h2>
-    <dl class="scheda-didattica">{scheda}</dl>
+    {corpo_scheda}
     <h2>Licenza</h2>
     <p>Gioco ideato da Giorgio Guerra e realizzato con l'aiuto di Claude (Anthropic). Licenza <a href="{LICENZA_URL}" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: puoi usarlo e adattarlo citando l'autore, senza scopi commerciali, condividendo le modifiche con la stessa licenza.</p>
   </div>
@@ -304,6 +376,8 @@ if __name__ == "__main__":
     scrivi("index.html", home())
     for g in GIOCHI:
         scrivi(f"giochi/{g['slug']}/index.html", pagina_gioco(g))
+        if g["slug"] in SCHEDE:
+            scrivi(f"giochi/{g['slug']}/scheda.html", pagina_scheda(g))
     scrivi("chi-sono/index.html", chi_sono())
     scrivi("privacy/index.html", privacy())
     scrivi("404.html", non_trovata())

@@ -164,3 +164,11 @@ p { margin: 0 0 1em; max-width: var(--misura); }
 
 .newsletter .pulsante { background: #fff; border-color: #fff; color: var(--inchiostro); margin-top: 0.5rem; }
 .newsletter .pulsante:hover { background: var(--matita-chiara); border-color: var(--matita-chiara); }
+
+/* Scheda didattica completa */
+.pagina h3 { margin-top: 2rem; }
+.scheda-didattica ol { margin: 0; padding-left: 1.3rem; }
+.scheda-didattica .nota { margin: 0 0 0.3rem; font-size: 0.95rem; }
+.livelli { border-collapse: collapse; width: 100%; font-size: 1rem; }
+.livelli th, .livelli td { text-align: left; padding: 0.3rem 0.8rem 0.3rem 0; border-bottom: 1px solid var(--quadretti); }
+.livelli th { font-weight: 400; color: var(--grigio); }
