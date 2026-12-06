@@ -142,8 +142,8 @@ def tabellone():
 
 def legenda():
     usati = [k for k in TIPI if any(g.get("tipo") == k for g in GIOCHI)]
-    disc = "".join(f'<li data-disciplina="{d}">{ICONE[d]}<span><b>{n}</b>: {d}</span></li>'
-                   for d, n in [("Storia", "Clessidra"), ("Italiano", "Penna d’oca"), ("Geografia", "Bussola")])
+    disc = "".join(f'<li data-disciplina="{d}">{ICONE[d]}<span><b>{d}</b></span></li>'
+                   for d in ["Storia", "Italiano", "Geografia"])
     tipi = "".join(f'<li>{TIPI[k][2]}<span><b>{TIPI[k][0]}</b>: {TIPI[k][1]}</span></li>' for k in usati)
     return ('<div class="legenda"><p class="legenda-titolo">Disciplina</p><ul>' + disc + '</ul>'
             + '<p class="legenda-titolo">Tipo di gioco</p><ul class="legenda-tipi">' + tipi + '</ul>'
