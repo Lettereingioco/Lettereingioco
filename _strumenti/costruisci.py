@@ -24,6 +24,24 @@ ICONE = {
     "Italiano": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3-1 11-11-2-2L5 17l-1 3zM14 6l2-2 4 4-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
     "Geografia": '<svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>',
 }
+# Tipi di gioco: quando ne esce uno nuovo, si aggiunge qui e si indica "tipo" in giochi.json. La legenda si aggiorna da sola.
+TIPI = {
+    "strategia": ("Strategia", "si raccolgono indizi e si prendono decisioni",
+                  '<svg class="tipo" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10l-1-3H8l-1 3zM8.5 18l1-7h5l1 7M8 11h8l1-4h-2.2V5h-1.6v2h-2.4V5H9.2v2H7l1 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'),
+    "dialogo": ("Dialogo con un autore", "si fanno domande a uno scrittore del passato",
+                '<svg class="tipo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H10l-4 4v-4H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'),
+    "indagine": ("Indagine a enigmi", "si risolvono enigmi per chiudere un caso",
+                 '<svg class="tipo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 14.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'),
+    "viaggio": ("Viaggio di esplorazione", "si visitano luoghi reali, anche con Google Earth",
+                '<svg class="tipo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.5"/></svg>'),
+}
+
+
+def icona_tipo(g):
+    t = TIPI.get(g.get("tipo", ""))
+    return t[2] if t else ""
+
+
 PEDINA = ('<svg class="pedina" viewBox="0 0 30 40" aria-hidden="true"><ellipse cx="15" cy="37" rx="12" ry="3" fill="#000" opacity=".18"/>'
           '<path d="M15 3a6 6 0 0 1 3.6 10.8c2.6 1.6 3.4 4 3.4 6.2h-2.4l3.4 13H7l3.4-13H8c0-2.2.8-4.6 3.4-6.2A6 6 0 0 1 15 3z" fill="#c2372e" stroke="#7c1f19" stroke-width="1.2"/>'
           '<ellipse cx="12.8" cy="8" rx="1.8" ry="2.4" fill="#fff" opacity=".45"/></svg>')
@@ -109,7 +127,7 @@ def tabellone():
             g = GIOCHI[i]
             pedina = PEDINA if i == ultimo else ""
             caselle.append(f'<li class="casella gioco" data-disciplina="{escape(g["disciplina"])}" {pos}><span class="numero">{n}</span>'
-                           f'{ICONE.get(g["disciplina"], "")}<a href="giochi/{g["slug"]}/index.html">{escape(g["titolo"])}</a>{pedina}</li>')
+                           f'<span class="simboli">{icona_tipo(g)}{ICONE.get(g["disciplina"], "")}</span><a href="giochi/{g["slug"]}/index.html">{escape(g["titolo"])}</a>{pedina}</li>')
         elif n == 15:
             caselle.append(f'<li class="casella arrivo" {pos}><span class="numero">{n}</span><span>Arrivo: altri giochi in viaggio</span></li>')
         else:
@@ -117,12 +135,19 @@ def tabellone():
     return ('<figure class="tabellone"><div class="plancia">' + DADO + '<ol class="caselle" aria-label="I giochi pubblicati">'
             + "".join(caselle)
             + '</ol></div><figcaption>Ogni casella è un gioco. Ne arriva uno nuovo ogni settimana.</figcaption>'
-            + '<ul class="legenda" aria-label="Legenda">'
-            + f'<li data-disciplina="Storia">{ICONE["Storia"]}<span><b>Clessidra</b>: Storia</span></li>'
-            + f'<li data-disciplina="Italiano">{ICONE["Italiano"]}<span><b>Penna</b>: Italiano</span></li>'
-            + f'<li data-disciplina="Geografia">{ICONE["Geografia"]}<span><b>Bussola</b>: Geografia</span></li>'
-            + f'<li class="voce-pedina">{PEDINA}<span><b>Pedina</b>: l\'ultimo gioco uscito</span></li>'
-            + '</ul></figure>')
+            + legenda()
+            + '</figure>')
+
+
+def legenda():
+    usati = [k for k in TIPI if any(g.get("tipo") == k for g in GIOCHI)]
+    disc = "".join(f'<li data-disciplina="{d}">{ICONE[d]}<span><b>{n}</b>: {d}</span></li>'
+                   for d, n in [("Storia", "Clessidra"), ("Italiano", "Penna"), ("Geografia", "Bussola")])
+    tipi = "".join(f'<li>{TIPI[k][2]}<span><b>{TIPI[k][0]}</b>: {TIPI[k][1]}</span></li>' for k in usati)
+    return ('<div class="legenda"><p class="legenda-titolo">Disciplina</p><ul>' + disc + '</ul>'
+            + '<p class="legenda-titolo">Tipo di gioco</p><ul class="legenda-tipi">' + tipi + '</ul>'
+            + f'<ul class="legenda-pedina"><li>{PEDINA}<span><b>Pedina</b>: l\'ultimo gioco uscito</span></li></ul></div>')
+
 
 
 def scheda_catalogo(g):
@@ -131,6 +156,7 @@ def scheda_catalogo(g):
   <span class="emblema">{ICONE.get(g["disciplina"], "")}</span>
   <h3><a href="giochi/{g["slug"]}/index.html">{escape(g["titolo"])}</a>{stato}</h3>
   <p class="dati">{dati_gioco(g)}. {escape(g["argomento"])}.</p>
+  {f'<p class="tipo-gioco">{icona_tipo(g)}{escape(TIPI[g["tipo"]][0])}</p>' if g.get("tipo") in TIPI else ""}
   <p>{escape(g["sintesi"])}</p>
   <a class="pulsante secondario" href="giochi/{g["slug"]}/index.html">Apri la scheda del gioco</a>
 </li>"""

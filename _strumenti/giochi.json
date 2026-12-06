@@ -19,7 +19,8 @@
       "Comprendere il punto di vista degli Stati italiani dell'epoca"
     ],
     "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. La schermata finale indica gli argomenti da ripassare.",
-    "stato": "pronto"
+    "stato": "pronto",
+    "tipo": "strategia"
   },
   {
     "slug": "il-libro-mastro-del-granduca",
@@ -41,7 +42,8 @@
       "Usare il lessico specifico dell'economia storica"
     ],
     "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. La schermata finale indica gli argomenti da ripassare.",
-    "stato": "pronto"
+    "stato": "pronto",
+    "tipo": "strategia"
   },
   {
     "slug": "la-gazzetta-delle-nazioni",
@@ -63,7 +65,8 @@
       "Collegare scienza, arte e potere nell'età del Barocco"
     ],
     "valutazione": "Punteggio su base 50: 7 punti per missione (esplorazione 1, parte prima 3/2/1, parte seconda 3), riportati a 50. Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato. Il bilancio finale indica gli argomenti da ripassare.",
-    "stato": "pronto"
+    "stato": "pronto",
+    "tipo": "strategia"
   },
   {
     "slug": "ciance-con-cecco",
@@ -84,7 +87,8 @@
       "Riflettere sull'evoluzione della lingua italiana"
     ],
     "valutazione": "Punteggio su base 50 nella Bottega della lingua: base 16 (abbinamenti), intermedio 18 (domande sui fenomeni della lingua antica), avanzato 16 in autovalutazione (due prove di scrittura con lista di controllo). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato.",
-    "stato": "pronto"
+    "stato": "pronto",
+    "tipo": "dialogo"
   },
   {
     "slug": "dante-risponde",
@@ -106,7 +110,8 @@
       "Leggere e parafrasare versi della Commedia"
     ],
     "valutazione": "Punteggio su base 50: base 16 (abbinamenti), intermedio 20 (linea del tempo e domande a scelta multipla), avanzato 14 in autovalutazione (due scritture con lista di controllo). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato.",
-    "stato": "pronto"
+    "stato": "pronto",
+    "tipo": "dialogo"
   },
   {
     "slug": "il-caso-del-libro-d-ore",
@@ -128,7 +133,8 @@
       "Leggere in modo inferenziale"
     ],
     "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. Il rapporto finale indica le schede da ripassare.",
-    "stato": "pronto"
+    "stato": "pronto",
+    "tipo": "indagine"
   },
   {
     "slug": "viaggio-in-italia",
@@ -150,6 +156,7 @@
       "Collegare patrimonio, rischi naturali e attività umane"
     ],
     "valutazione": "Punteggio su base 50: ogni tappa vale 10 punti (carta 2, misura 2, collegamenti 3, consiglio 3). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato. Il resoconto finale indica le tappe da ripassare.",
-    "stato": "pronto"
+    "stato": "pronto",
+    "tipo": "viaggio"
   }
 ]

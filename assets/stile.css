@@ -192,12 +192,23 @@ p { margin: 0 0 1em; max-width: var(--misura); }
 .livelli th, .livelli td { text-align: left; padding: 0.3rem 0.8rem 0.3rem 0; border-bottom: 1px solid var(--quadretti); }
 .livelli th { font-weight: 400; color: var(--grigio); }
 @media (max-width: 820px) { .plancia .dado { right: -4px; top: -16px; width: 40px; height: 40px; } }
-/* Legenda del tabellone */
-.legenda { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.95rem; color: var(--testo); }
+/* Legenda del tabellone: discipline e tipi di gioco */
+.legenda { margin-top: 0.7rem; font-size: 0.95rem; color: var(--testo); }
+.legenda-titolo { margin: 0.5rem 0 0.25rem; font-size: 0.85rem; font-weight: 700; color: var(--grigio); }
+.legenda ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; }
 .legenda li { display: flex; align-items: center; gap: 0.4rem; }
+.legenda-tipi li { flex: 1 1 15rem; }
 .legenda li[data-disciplina="Storia"] { --colore: var(--storia); }
 .legenda li[data-disciplina="Italiano"] { --colore: var(--italiano); }
 .legenda li[data-disciplina="Geografia"] { --colore: var(--geografia); }
 .legenda .icona { width: 1.6rem; height: 1.6rem; padding: 0.2rem; border-radius: 50%; color: var(--colore); background: color-mix(in srgb, var(--colore) 12%, #fff); flex: none; }
+.legenda .tipo { width: 1.6rem; height: 1.6rem; padding: 0.2rem; border-radius: 6px; color: var(--inchiostro); background: var(--matita-chiara); flex: none; }
 .legenda .pedina { width: 1.1rem; height: 1.5rem; flex: none; }
 .legenda b { font-weight: 700; color: var(--inchiostro); }
+/* simboli nelle caselle e nelle schede */
+.casella.gioco .simboli { position: absolute; right: 6px; top: 11px; display: flex; gap: 3px; }
+.casella.gioco .simboli svg { position: static; width: 18px; height: 18px; }
+.casella.gioco .simboli .tipo { color: var(--inchiostro); opacity: .75; }
+.tipo-gioco { display: inline-flex; align-items: center; gap: 0.35rem; margin: -0.3rem 0 0.7rem; padding: 0.15rem 0.6rem 0.15rem 0.35rem; border-radius: 999px; background: var(--matita-chiara); color: var(--inchiostro); font-size: 0.9rem; font-weight: 700; }
+.tipo-gioco .tipo { width: 1.1rem; height: 1.1rem; }
+.legenda-pedina { margin-top: 0.6rem !important; }
