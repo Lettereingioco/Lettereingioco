@@ -116,7 +116,13 @@ def tabellone():
             caselle.append(f'<li class="casella libera" {pos} aria-hidden="true"><span class="numero">{n}</span></li>')
     return ('<figure class="tabellone"><div class="plancia">' + DADO + '<ol class="caselle" aria-label="I giochi pubblicati">'
             + "".join(caselle)
-            + '</ol></div><figcaption>Ogni casella è un gioco: la pedina segna l\'ultimo arrivato. Ne arriva uno nuovo ogni settimana.</figcaption></figure>')
+            + '</ol></div><figcaption>Ogni casella è un gioco. Ne arriva uno nuovo ogni settimana.</figcaption>'
+            + '<ul class="legenda" aria-label="Legenda">'
+            + f'<li data-disciplina="Storia">{ICONE["Storia"]}<span><b>Clessidra</b>: Storia</span></li>'
+            + f'<li data-disciplina="Italiano">{ICONE["Italiano"]}<span><b>Penna</b>: Italiano</span></li>'
+            + f'<li data-disciplina="Geografia">{ICONE["Geografia"]}<span><b>Bussola</b>: Geografia</span></li>'
+            + f'<li class="voce-pedina">{PEDINA}<span><b>Pedina</b>: l\'ultimo gioco uscito</span></li>'
+            + '</ul></figure>')
 
 
 def scheda_catalogo(g):
