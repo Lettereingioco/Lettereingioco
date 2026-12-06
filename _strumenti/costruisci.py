@@ -15,7 +15,7 @@ SCHEDE = json.loads((RADICE / "_strumenti" / "schede.json").read_text(encoding="
 SOGLIE = [("sotto 30", "non ancora raggiunto"), ("da 30", "base (voto 6)"), ("da 40", "intermedio"), ("50", "avanzato")]
 ANNO = 2026
 DISCIPLINE = ["Storia", "Italiano", "Geografia"]
-SOGLIA_RICERCA = 12  # la barra di ricerca compare quando i giochi pubblicati sono almeno tanti
+SOGLIA_RICERCA = 0  # la barra di ricerca compare quando i giochi pubblicati sono almeno tanti (0 = sempre)
 EMAIL_CONTATTO = ""  # da inserire: indirizzo personale per i contatti
 NEWSLETTER = "https://lettereingioco.substack.com/subscribe"
 LICENZA_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it"
