@@ -280,20 +280,20 @@ const POSTAZIONI = [
 },
 {
   id: "cassettiera", nome: "La cassettiera", lettera: "N", pos: 3,
-  ripasso: "i tipi di avverbio (modo, tempo, luogo, quantità, giudizio)",
+  ripasso: "i tipi di avverbio (modo, tempo, luogo, quantità, valutazione)",
   intro: "Cinque cassetti, cinque etichette sbiadite. Dentro dovrebbero esserci i caratteri per gli avverbi, divisi per tipo. Qualcuno li ha rovesciati tutti sul pavimento.",
   indizi: [
     { id: "etichette1", nome: "Le etichette dei primi cassetti", icona: "etichetta",
       testo: "Sulle prime tre etichette si legge ancora: «MODO: come? (bene, male, lentamente) · TEMPO: quando? (ieri, oggi, sempre, presto) · LUOGO: dove? (qui, là, sopra, lontano)».",
       regola: "Per riconoscere il tipo di avverbio fai una domanda: come? → modo; quando? → tempo; dove? → luogo." },
     { id: "etichette2", nome: "Le etichette degli ultimi cassetti", icona: "etichetta",
-      testo: "Le ultime due etichette: «QUANTITÀ: quanto? (molto, poco, troppo, abbastanza) · GIUDIZIO: affermano, negano o esprimono un dubbio (sì, certo, no, non, forse, probabilmente)». Sotto, a matita: «Attenzione: certamente e probabilmente finiscono in -mente, ma esprimono un giudizio!»",
-      regola: "Quanto? → quantità. Gli avverbi di giudizio affermano, negano o esprimono un dubbio (certo, certamente, no, non, forse, probabilmente)." }
+      testo: "Le ultime due etichette: «QUANTITÀ: quanto? (molto, poco, troppo, abbastanza) · VALUTAZIONE: affermano, negano o esprimono un dubbio (sì, certo, no, non, forse, probabilmente)». Sotto, a matita: «Attenzione: certamente e probabilmente finiscono in -mente, ma sono avverbi di valutazione!»",
+      regola: "Quanto? → quantità. Gli avverbi di valutazione affermano, negano o esprimono un dubbio (certo, certamente, no, non, forse, probabilmente)." }
   ],
   rompicapo: {
     tipo: "cassetti",
     consegna: "Rimetti ogni carattere nel suo cassetto: tocca un avverbio, poi il cassetto giusto. 1 punto per ogni avverbio sistemato al primo colpo.",
-    cassetti: ["Modo", "Tempo", "Luogo", "Quantità", "Giudizio"],
+    cassetti: ["Modo", "Tempo", "Luogo", "Quantità", "Valutazione"],
     voci: [
       { t: "bene", c: 0 }, { t: "velocemente", c: 0 },
       { t: "ieri", c: 1 }, { t: "dopo", c: 1 },
@@ -412,7 +412,7 @@ function sfondo() {
     g += `<rect x="${x}" y="${120 - h}" width="${w}" height="${h}" fill="${c}" stroke="#8b7650" stroke-width="1"/>`;
     for (let y = 120 - h + 6; y < 120; y += 6) g += `<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="#a6916a" stroke-width=".6"/>`;
   });
-  g += `<path d="M415 50 h30 v70 h-30z" fill="#9b2c24"/><text x="430" y="88" font-size="14" text-anchor="middle" fill="${C.carta}" font-family="Bodoni Moda, serif" transform="rotate(-90 430 88)">INCHIOSTRI</text>`;
+  g += `<path d="M415 50 h30 v70 h-30z" fill="#9b2c24"/><text x="430" y="88" font-size="8" text-anchor="middle" textLength="56" lengthAdjust="spacingAndGlyphs" fill="${C.carta}" font-family="Bodoni Moda, serif" transform="rotate(-90 430 85)">INCHIOSTRI</text>`;
   g += `</g>`;
   // filo con i fogli stesi ad asciugare
   g += `<g transform="translate(110 0)">`;
