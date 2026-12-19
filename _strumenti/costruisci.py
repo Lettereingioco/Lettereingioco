@@ -36,6 +36,8 @@ TIPI = {
                 '<svg class="tipo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H10l-4 4v-4H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'),
     "indagine": ("Indagine a enigmi", "si risolvono enigmi per chiudere un caso",
                  '<svg class="tipo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 14.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'),
+    "escape": ("Escape room", "si aprono lucchetti risolvendo rompicapi",
+               '<svg class="tipo" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 14.5v2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'),
     "viaggio": ("Viaggio di esplorazione", "si visitano luoghi reali, anche con Google Earth",
                 '<svg class="tipo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.5"/></svg>'),
 }

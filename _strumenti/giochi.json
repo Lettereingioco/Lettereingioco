@@ -1,162 +1,185 @@
 [
-  {
-    "slug": "dispacci-per-la-serenissima",
-    "titolo": "Dispacci per la Serenissima",
-    "disciplina": "Storia",
-    "classe": "2ª",
-    "argomento": "Le guerre d'Italia nel Cinquecento",
-    "genere": "Avventura strategica",
-    "durata": "45-60 minuti, divisibile in due lezioni",
-    "sintesi": "La classe è al servizio di Venezia come agente segreto e attraversa sette missioni, dalla discesa di Carlo VIII alla fine del secolo. A ogni missione raccoglie indizi, ricostruisce cause ed effetti e consiglia il Senato.",
-    "attivita": [
-      "Esplorare scene storiche e parlare con personaggi dell'epoca",
-      "Ricostruire catene di cause ed effetti dagli indizi raccolti",
-      "Prendere decisioni strategiche e confrontarle con le scelte storiche"
-    ],
-    "obiettivi": [
-      "Collocare nel tempo e nello spazio le guerre d'Italia",
-      "Riconoscere i rapporti di causa ed effetto tra gli eventi",
-      "Comprendere il punto di vista degli Stati italiani dell'epoca"
-    ],
-    "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. La schermata finale indica gli argomenti da ripassare.",
-    "stato": "pronto",
-    "tipo": "strategia"
-  },
-  {
-    "slug": "il-libro-mastro-del-granduca",
-    "titolo": "Il Libro Mastro del Granduca",
-    "disciplina": "Storia",
-    "classe": "2ª",
-    "argomento": "Il Seicento e la nascita del sistema-mondo",
-    "genere": "Gioco strategico-economico",
-    "durata": "45-60 minuti, divisibile in due lezioni",
-    "sintesi": "Al servizio del Granduca di Toscana, la classe viaggia per otto città dell'economia del Seicento. Alla fine siede nel Consiglio e sceglie la politica economica dello Stato, osservandone gli effetti.",
-    "attivita": [
-      "Visitare porti, banchi e botteghe del Seicento",
-      "Classificare informazioni e ricostruire i legami tra commercio, lavoro e finanza",
-      "Scegliere tre politiche economiche e misurarne gli effetti su quattro indicatori"
-    ],
-    "obiettivi": [
-      "Comprendere i cambiamenti dell'economia europea e mondiale nel Seicento",
-      "Collegare scelte economiche e conseguenze sociali",
-      "Usare il lessico specifico dell'economia storica"
-    ],
-    "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. La schermata finale indica gli argomenti da ripassare.",
-    "stato": "pronto",
-    "tipo": "strategia"
-  },
-  {
-    "slug": "la-gazzetta-delle-nazioni",
-    "titolo": "La Gazzetta delle Nazioni",
-    "disciplina": "Storia",
-    "classe": "2ª",
-    "argomento": "L'Europa delle Nazioni nel Seicento",
-    "genere": "Avventura giornalistica",
-    "durata": "Circa 60 minuti, divisibile in due lezioni",
-    "sintesi": "La classe è corrispondente di una gazzetta stampata a Venezia e attraversa otto missioni dal 1618 al 1689: dalla Defenestrazione di Praga alla Gloriosa rivoluzione, passando per Galileo, la pace di Vestfalia, l'assedio di Vienna e la Versailles di Luigi XIV.",
-    "attivita": [
-      "Raccogliere notizie da persone, documenti e luoghi in otto città europee",
-      "Ordinare catene di cause ed effetti e classificare le informazioni del taccuino",
-      "Rispondere al direttore con previsioni e commenti, confrontando le scelte con la storia"
-    ],
-    "obiettivi": [
-      "Ricostruire guerre, rivoluzioni e paci del Seicento europeo",
-      "Confrontare la monarchia assoluta francese e quella parlamentare inglese",
-      "Collegare scienza, arte e potere nell'età del Barocco"
-    ],
-    "valutazione": "Punteggio su base 50: 7 punti per missione (esplorazione 1, parte prima 3/2/1, parte seconda 3), riportati a 50. Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato. Il bilancio finale indica gli argomenti da ripassare.",
-    "stato": "pronto",
-    "tipo": "strategia"
-  },
-  {
-    "slug": "ciance-con-cecco",
-    "titolo": "Ciance con Cecco",
-    "disciplina": "Italiano",
-    "classe": "2ª",
-    "argomento": "La poesia comico-realistica del Duecento",
-    "genere": "Dialogo con un autore",
-    "durata": "50-60 minuti, divisibile in due lezioni",
-    "sintesi": "Una conversazione con Cecco Angiolieri, che risponde nell'italiano del Duecento. Sei percorsi e 24 domande sulla sua vita, i sonetti, la poesia del tempo e la tenzone con Dante, con il glossario personale delle parole antiche.",
-    "attivita": [
-      "Fare domande a Cecco Angiolieri e leggere le sue risposte, con traduzione e note storiche",
-      "Raccogliere in un glossario personale le parole del Duecento",
-      "Lavorare sulla lingua antica nella Bottega della lingua"
-    ],
-    "obiettivi": [
-      "Conoscere un autore della letteratura delle origini",
-      "Riflettere sull'evoluzione della lingua italiana"
-    ],
-    "valutazione": "Punteggio su base 50 nella Bottega della lingua: base 16 (abbinamenti), intermedio 18 (domande sui fenomeni della lingua antica), avanzato 16 in autovalutazione (due prove di scrittura con lista di controllo). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato.",
-    "stato": "pronto",
-    "tipo": "dialogo"
-  },
-  {
-    "slug": "dante-risponde",
-    "titolo": "Dante risponde",
-    "disciplina": "Italiano",
-    "classe": "2ª",
-    "argomento": "Dante Alighieri e la Commedia",
-    "genere": "Dialogo con un autore",
-    "durata": "60 minuti, divisibile in due lezioni",
-    "sintesi": "Un dialogo con Dante Alighieri in sei percorsi e 24 domande: la vita a Firenze, la politica e l'esilio, le opere, la Commedia e i tre regni dell'aldilà. Ogni risposta offre la parafrasi dei versi citati e un approfondimento, con la mappa dell'universo dantesco.",
-    "attivita": [
-      "Fare domande a Dante e leggere le sue risposte, con parafrasi e note",
-      "Esplorare la mappa dell'aldilà: Inferno, Purgatorio e Paradiso",
-      "Raccogliere le parole chiave per capire Dante e la Commedia"
-    ],
-    "obiettivi": [
-      "Conoscere la vita e le opere di Dante nel loro contesto storico",
-      "Comprendere la struttura e i contenuti della Commedia",
-      "Leggere e parafrasare versi della Commedia"
-    ],
-    "valutazione": "Punteggio su base 50: base 16 (abbinamenti), intermedio 20 (linea del tempo e domande a scelta multipla), avanzato 14 in autovalutazione (due scritture con lista di controllo). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato.",
-    "stato": "pronto",
-    "tipo": "dialogo"
-  },
-  {
-    "slug": "il-caso-del-libro-d-ore",
-    "titolo": "Il caso del Libro d'Ore",
-    "disciplina": "Italiano",
-    "classe": "2ª",
-    "argomento": "Il genere giallo",
-    "genere": "Narrazione investigativa",
-    "durata": "Circa 60 minuti, divisibile in due lezioni",
-    "sintesi": "Una narrazione interattiva in cinque capitoli: la classe è la squadra investigativa e indaga sul furto di un manoscritto del Quattrocento in una biblioteca di paese, scoprendo passo dopo passo le regole del genere giallo.",
-    "attivita": [
-      "Esplorare le scene e raccogliere gli indizi nel taccuino della squadra",
-      "Risolvere gli enigmi sulla teoria del giallo",
-      "Scegliere tra quattro ipotesi e formulare l'accusa finale"
-    ],
-    "obiettivi": [
-      "Riconoscere personaggi, struttura e tecniche del genere giallo",
-      "Distinguere fabula e intreccio, narratore interno ed esterno",
-      "Leggere in modo inferenziale"
-    ],
-    "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. Il rapporto finale indica le schede da ripassare.",
-    "stato": "pronto",
-    "tipo": "indagine"
-  },
-  {
-    "slug": "viaggio-in-italia",
-    "titolo": "Viaggio in Italia",
-    "disciplina": "Geografia",
-    "classe": "1ª",
-    "argomento": "Paesaggi e patrimonio dell'Italia",
-    "genere": "Viaggio con Google Earth",
-    "durata": "60-90 minuti, divisibile in due lezioni",
-    "sintesi": "La classe prepara una guida per una classe gemellata di Lisbona attraversando otto tappe, da Venezia all'Etna. Colloca ogni meta sulla carta muta, la esplora dal vero con Google Earth, misura distanze e altitudini con il righello e scrive per ogni tappa un consiglio da turista responsabile.",
-    "attivita": [
-      "Collocare le mete sulla carta muta, con punteggio in base alla distanza in chilometri",
-      "Osservare i luoghi in Google Earth e misurare distanze e altitudini",
-      "Ricostruire cause ed effetti (acqua alta, frane, abbandono e recupero, rischio vulcanico) e scegliere comportamenti responsabili"
-    ],
-    "obiettivi": [
-      "Orientarsi sulla carta dell'Italia e usare la scala",
-      "Leggere i paesaggi naturali e antropici dall'alto e in 3D",
-      "Collegare patrimonio, rischi naturali e attività umane"
-    ],
-    "valutazione": "Punteggio su base 50: ogni tappa vale 10 punti (carta 2, misura 2, collegamenti 3, consiglio 3). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato. Il resoconto finale indica le tappe da ripassare.",
-    "stato": "pronto",
-    "tipo": "viaggio"
-  }
+ {
+  "slug": "dispacci-per-la-serenissima",
+  "titolo": "Dispacci per la Serenissima",
+  "disciplina": "Storia",
+  "classe": "2ª",
+  "argomento": "Le guerre d'Italia nel Cinquecento",
+  "genere": "Avventura strategica",
+  "durata": "45-60 minuti, divisibile in due lezioni",
+  "sintesi": "La classe è al servizio di Venezia come agente segreto e attraversa sette missioni, dalla discesa di Carlo VIII alla fine del secolo. A ogni missione raccoglie indizi, ricostruisce cause ed effetti e consiglia il Senato.",
+  "attivita": [
+   "Esplorare scene storiche e parlare con personaggi dell'epoca",
+   "Ricostruire catene di cause ed effetti dagli indizi raccolti",
+   "Prendere decisioni strategiche e confrontarle con le scelte storiche"
+  ],
+  "obiettivi": [
+   "Collocare nel tempo e nello spazio le guerre d'Italia",
+   "Riconoscere i rapporti di causa ed effetto tra gli eventi",
+   "Comprendere il punto di vista degli Stati italiani dell'epoca"
+  ],
+  "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. La schermata finale indica gli argomenti da ripassare.",
+  "stato": "pronto",
+  "tipo": "strategia"
+ },
+ {
+  "slug": "il-libro-mastro-del-granduca",
+  "titolo": "Il Libro Mastro del Granduca",
+  "disciplina": "Storia",
+  "classe": "2ª",
+  "argomento": "Il Seicento e la nascita del sistema-mondo",
+  "genere": "Gioco strategico-economico",
+  "durata": "45-60 minuti, divisibile in due lezioni",
+  "sintesi": "Al servizio del Granduca di Toscana, la classe viaggia per otto città dell'economia del Seicento. Alla fine siede nel Consiglio e sceglie la politica economica dello Stato, osservandone gli effetti.",
+  "attivita": [
+   "Visitare porti, banchi e botteghe del Seicento",
+   "Classificare informazioni e ricostruire i legami tra commercio, lavoro e finanza",
+   "Scegliere tre politiche economiche e misurarne gli effetti su quattro indicatori"
+  ],
+  "obiettivi": [
+   "Comprendere i cambiamenti dell'economia europea e mondiale nel Seicento",
+   "Collegare scelte economiche e conseguenze sociali",
+   "Usare il lessico specifico dell'economia storica"
+  ],
+  "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. La schermata finale indica gli argomenti da ripassare.",
+  "stato": "pronto",
+  "tipo": "strategia"
+ },
+ {
+  "slug": "la-gazzetta-delle-nazioni",
+  "titolo": "La Gazzetta delle Nazioni",
+  "disciplina": "Storia",
+  "classe": "2ª",
+  "argomento": "L'Europa delle Nazioni nel Seicento",
+  "genere": "Avventura giornalistica",
+  "durata": "Circa 60 minuti, divisibile in due lezioni",
+  "sintesi": "La classe è corrispondente di una gazzetta stampata a Venezia e attraversa otto missioni dal 1618 al 1689: dalla Defenestrazione di Praga alla Gloriosa rivoluzione, passando per Galileo, la pace di Vestfalia, l'assedio di Vienna e la Versailles di Luigi XIV.",
+  "attivita": [
+   "Raccogliere notizie da persone, documenti e luoghi in otto città europee",
+   "Ordinare catene di cause ed effetti e classificare le informazioni del taccuino",
+   "Rispondere al direttore con previsioni e commenti, confrontando le scelte con la storia"
+  ],
+  "obiettivi": [
+   "Ricostruire guerre, rivoluzioni e paci del Seicento europeo",
+   "Confrontare la monarchia assoluta francese e quella parlamentare inglese",
+   "Collegare scienza, arte e potere nell'età del Barocco"
+  ],
+  "valutazione": "Punteggio su base 50: 7 punti per missione (esplorazione 1, parte prima 3/2/1, parte seconda 3), riportati a 50. Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato. Il bilancio finale indica gli argomenti da ripassare.",
+  "stato": "pronto",
+  "tipo": "strategia"
+ },
+ {
+  "slug": "ciance-con-cecco",
+  "titolo": "Ciance con Cecco",
+  "disciplina": "Italiano",
+  "classe": "2ª",
+  "argomento": "La poesia comico-realistica del Duecento",
+  "genere": "Dialogo con un autore",
+  "durata": "50-60 minuti, divisibile in due lezioni",
+  "sintesi": "Una conversazione con Cecco Angiolieri, che risponde nell'italiano del Duecento. Sei percorsi e 24 domande sulla sua vita, i sonetti, la poesia del tempo e la tenzone con Dante, con il glossario personale delle parole antiche.",
+  "attivita": [
+   "Fare domande a Cecco Angiolieri e leggere le sue risposte, con traduzione e note storiche",
+   "Raccogliere in un glossario personale le parole del Duecento",
+   "Lavorare sulla lingua antica nella Bottega della lingua"
+  ],
+  "obiettivi": [
+   "Conoscere un autore della letteratura delle origini",
+   "Riflettere sull'evoluzione della lingua italiana"
+  ],
+  "valutazione": "Punteggio su base 50 nella Bottega della lingua: base 16 (abbinamenti), intermedio 18 (domande sui fenomeni della lingua antica), avanzato 16 in autovalutazione (due prove di scrittura con lista di controllo). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato.",
+  "stato": "pronto",
+  "tipo": "dialogo"
+ },
+ {
+  "slug": "dante-risponde",
+  "titolo": "Dante risponde",
+  "disciplina": "Italiano",
+  "classe": "2ª",
+  "argomento": "Dante Alighieri e la Commedia",
+  "genere": "Dialogo con un autore",
+  "durata": "60 minuti, divisibile in due lezioni",
+  "sintesi": "Un dialogo con Dante Alighieri in sei percorsi e 24 domande: la vita a Firenze, la politica e l'esilio, le opere, la Commedia e i tre regni dell'aldilà. Ogni risposta offre la parafrasi dei versi citati e un approfondimento, con la mappa dell'universo dantesco.",
+  "attivita": [
+   "Fare domande a Dante e leggere le sue risposte, con parafrasi e note",
+   "Esplorare la mappa dell'aldilà: Inferno, Purgatorio e Paradiso",
+   "Raccogliere le parole chiave per capire Dante e la Commedia"
+  ],
+  "obiettivi": [
+   "Conoscere la vita e le opere di Dante nel loro contesto storico",
+   "Comprendere la struttura e i contenuti della Commedia",
+   "Leggere e parafrasare versi della Commedia"
+  ],
+  "valutazione": "Punteggio su base 50: base 16 (abbinamenti), intermedio 20 (linea del tempo e domande a scelta multipla), avanzato 14 in autovalutazione (due scritture con lista di controllo). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato.",
+  "stato": "pronto",
+  "tipo": "dialogo"
+ },
+ {
+  "slug": "il-caso-del-libro-d-ore",
+  "titolo": "Il caso del Libro d'Ore",
+  "disciplina": "Italiano",
+  "classe": "2ª",
+  "argomento": "Il genere giallo",
+  "genere": "Narrazione investigativa",
+  "durata": "Circa 60 minuti, divisibile in due lezioni",
+  "sintesi": "Una narrazione interattiva in cinque capitoli: la classe è la squadra investigativa e indaga sul furto di un manoscritto del Quattrocento in una biblioteca di paese, scoprendo passo dopo passo le regole del genere giallo.",
+  "attivita": [
+   "Esplorare le scene e raccogliere gli indizi nel taccuino della squadra",
+   "Risolvere gli enigmi sulla teoria del giallo",
+   "Scegliere tra quattro ipotesi e formulare l'accusa finale"
+  ],
+  "obiettivi": [
+   "Riconoscere personaggi, struttura e tecniche del genere giallo",
+   "Distinguere fabula e intreccio, narratore interno ed esterno",
+   "Leggere in modo inferenziale"
+  ],
+  "valutazione": "Punteggio su base 50 con tre livelli: base, intermedio, avanzato. Il rapporto finale indica le schede da ripassare.",
+  "stato": "pronto",
+  "tipo": "indagine"
+ },
+ {
+  "slug": "viaggio-in-italia",
+  "titolo": "Viaggio in Italia",
+  "disciplina": "Geografia",
+  "classe": "1ª",
+  "argomento": "Paesaggi e patrimonio dell'Italia",
+  "genere": "Viaggio con Google Earth",
+  "durata": "60-90 minuti, divisibile in due lezioni",
+  "sintesi": "La classe prepara una guida per una classe gemellata di Lisbona attraversando otto tappe, da Venezia all'Etna. Colloca ogni meta sulla carta muta, la esplora dal vero con Google Earth, misura distanze e altitudini con il righello e scrive per ogni tappa un consiglio da turista responsabile.",
+  "attivita": [
+   "Collocare le mete sulla carta muta, con punteggio in base alla distanza in chilometri",
+   "Osservare i luoghi in Google Earth e misurare distanze e altitudini",
+   "Ricostruire cause ed effetti (acqua alta, frane, abbandono e recupero, rischio vulcanico) e scegliere comportamenti responsabili"
+  ],
+  "obiettivi": [
+   "Orientarsi sulla carta dell'Italia e usare la scala",
+   "Leggere i paesaggi naturali e antropici dall'alto e in 3D",
+   "Collegare patrimonio, rischi naturali e attività umane"
+  ],
+  "valutazione": "Punteggio su base 50: ogni tappa vale 10 punti (carta 2, misura 2, collegamenti 3, consiglio 3). Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato. Il resoconto finale indica le tappe da ripassare.",
+  "stato": "pronto",
+  "tipo": "viaggio"
+ },
+ {
+  "slug": "fuga-dalla-stamperia",
+  "titolo": "Fuga dalla stamperia",
+  "disciplina": "Italiano",
+  "classe": "1ª",
+  "argomento": "L'avverbio",
+  "genere": "Escape room",
+  "durata": "45 minuti, divisibile in due lezioni",
+  "sintesi": "La classe resta chiusa nella vecchia stamperia della maestra Amalia: per uscire deve aprire i cinque lucchetti del portone. In ogni postazione esamina gli oggetti, raccoglie le regole nel taccuino e risolve un rompicapo sugli avverbi; con le cinque lettere trovate apre il portone.",
+  "attivita": [
+   "Riconoscere l'avverbio nella frase e la parola che precisa",
+   "Formare gli avverbi in -mente e classificarli per tipo",
+   "Distinguere avverbi e aggettivi; usare gradi e locuzioni avverbiali"
+  ],
+  "obiettivi": [
+   "Riconoscere la funzione dell'avverbio e la sua invariabilità",
+   "Formare e classificare gli avverbi",
+   "Usare correttamente comparativi e superlativi (meglio, benissimo)"
+  ],
+  "valutazione": "Punteggio su base 50: ogni lucchetto vale 10 punti. Sotto 30 livello non ancora raggiunto, da 30 base (voto 6), da 40 intermedio, 50 avanzato. Il resoconto finale indica gli argomenti da ripassare.",
+  "stato": "pronto",
+  "tipo": "escape"
+ }
 ]

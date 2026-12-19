@@ -28,6 +28,7 @@ FONT = {  # famiglia CSS -> [(file, peso, stile)]
     "IM Fell English SC": [("im-fell-english-sc-latin-400-normal", 400, "normal")],
     "Spectral": [("spectral-latin-400-normal", 400, "normal"), ("spectral-latin-600-normal", 600, "normal"), ("spectral-latin-700-normal", 700, "normal"), ("spectral-latin-400-italic", 400, "italic")],
     "Alegreya Sans SC": [("alegreya-sans-sc-latin-500-normal", 500, "normal"), ("alegreya-sans-sc-latin-700-normal", 700, "normal")],
+    "Bodoni Moda": [("bodoni-moda-latin-600-normal", 600, "normal"), ("bodoni-moda-latin-700-normal", 700, "normal"), ("bodoni-moda-latin-600-italic", 600, "italic")],
     "Atkinson Hyperlegible": [("atkinson-hyperlegible-latin-400-normal", 400, "normal"), ("atkinson-hyperlegible-latin-700-normal", 700, "normal"), ("atkinson-hyperlegible-latin-400-italic", 400, "italic")],
 }
 
