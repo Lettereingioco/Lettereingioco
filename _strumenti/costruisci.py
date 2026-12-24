@@ -386,6 +386,33 @@ a{{color:var(--ink)}}
 """
 
 
+def codice_incorpora(g):
+    url = f"https://lettereingioco.it/giochi/{g['slug']}/"
+    return (f'<iframe src="{url}gioco.html" title="{g["titolo"]} · Lettere in gioco" '
+            f'width="100%" height="720" style="border:0;max-width:1100px" allow="fullscreen" loading="lazy"></iframe>\n'
+            f'<p><a href="{url}" target="_blank" rel="noopener">{g["titolo"]}</a>, un gioco di Giorgio Guerra · '
+            f'Lettere in gioco · CC BY-NC-SA 4.0</p>')
+
+
+def incorpora(g):
+    return f"""
+    <h2>Incorpora il gioco</h2>
+    <p>Per mettere il gioco nel sito della scuola o in una piattaforma (Google Sites, WordPress, Moodle, Padlet, Genially), copia questo codice e incollalo dove la piattaforma accetta un codice di incorporamento. La riga sotto il gioco riporta autore e licenza: lasciala, come chiede la licenza.</p>
+    <textarea class="codice-incorpora" id="codice-incorpora" rows="6" readonly spellcheck="false" aria-label="Codice per incorporare il gioco">{escape(codice_incorpora(g))}</textarea>
+    <p class="azioni"><button class="pulsante secondario" type="button" id="copia-codice">Copia il codice</button> <span class="nota" id="esito-copia" role="status"></span></p>
+    <script>
+    (function(){{
+      var b=document.getElementById('copia-codice'), t=document.getElementById('codice-incorpora'), e=document.getElementById('esito-copia');
+      function fatto(){{ e.textContent='Codice copiato.'; }}
+      b.addEventListener('click', function(){{
+        if (navigator.clipboard && window.isSecureContext) {{
+          navigator.clipboard.writeText(t.value).then(fatto, function(){{ t.select(); document.execCommand('copy'); fatto(); }});
+        }} else {{ t.select(); document.execCommand('copy'); fatto(); }}
+      }});
+    }})();
+    </script>"""
+
+
 def pagina_gioco(g):
     def lista(v):
         return "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in v) + "</ul>"
@@ -406,6 +433,7 @@ def pagina_gioco(g):
         azioni = (f'<a class="pulsante" href="gioco.html">Gioca nel browser</a>'
                   f'<a class="pulsante secondario" href="gioco.html" download="{g["slug"]}.html">Scarica per Classroom</a>')
         nota = '<p class="nota">Il file scaricato si carica su Google Classroom come allegato e funziona anche senza connessione.</p>'
+        nota += incorpora(g)
     else:
         azioni = ('<span class="pulsante" aria-disabled="true">Gioca nel browser</span>'
                   '<span class="pulsante secondario" aria-disabled="true">Scarica per Classroom</span>')

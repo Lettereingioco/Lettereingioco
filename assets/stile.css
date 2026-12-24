@@ -231,3 +231,7 @@ p { margin: 0 0 1em; max-width: var(--misura); }
 .ricerca { margin: 0 0 1.2rem; max-width: 36rem; }
 .ricerca label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
 .ricerca input { width: 100%; font: inherit; padding: 0.7rem 1rem; border: 2px solid var(--inchiostro); border-radius: 999px; background: #fff; color: var(--testo); }
+
+.codice-incorpora { display: block; width: 100%; box-sizing: border-box; font: 0.85rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--testo, #1f2a24); background: #fff; border: 1px solid var(--quadretti, #d6e6d9); border-radius: 8px; padding: 0.75rem; resize: vertical; margin: 0.75rem 0 0; }
+.codice-incorpora:focus { outline: 2px solid var(--matita, #8cc084); outline-offset: 2px; }
+#esito-copia { margin-left: 0.5rem; }
