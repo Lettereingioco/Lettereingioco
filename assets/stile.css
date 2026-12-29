@@ -235,3 +235,6 @@ p { margin: 0 0 1em; max-width: var(--misura); }
 .codice-incorpora { display: block; width: 100%; box-sizing: border-box; font: 0.85rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--testo, #1f2a24); background: #fff; border: 1px solid var(--quadretti, #d6e6d9); border-radius: 8px; padding: 0.75rem; resize: vertical; margin: 0.75rem 0 0; }
 .codice-incorpora:focus { outline: 2px solid var(--matita, #8cc084); outline-offset: 2px; }
 #esito-copia { margin-left: 0.5rem; }
+
+/* Contatori pubblici delle visite (GoatCounter) */
+.visite{font-size:.9rem;color:var(--grigio, #5b6b62);margin:.25rem 0 0}

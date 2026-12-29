@@ -17,6 +17,9 @@ ANNO = 2026
 DISCIPLINE = ["Storia", "Italiano", "Geografia"]
 SOGLIA_RICERCA = 0  # la barra di ricerca compare quando i giochi pubblicati sono almeno tanti (0 = sempre)
 EMAIL_CONTATTO = "info@lettereingioco.it"
+# Contatori pubblici delle visite (GoatCounter): da accendere l'11 gennaio 2027.
+# Richiede in GoatCounter > Settings l'opzione "Allow adding visitor counts on your website".
+MOSTRA_VISITE = False
 NEWSLETTER = "https://lettereingioco.substack.com/subscribe"
 LICENZA_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it"
 
@@ -69,6 +72,25 @@ def pronto(g):
     return g.get("stato") == "pronto"
 
 
+VISITE_PIEDE = ('<p class="visite" data-visite="TOTAL" hidden>Visite al sito: <span></span></p>' if MOSTRA_VISITE else "")
+VISITE_SCRIPT = ("""<script>
+document.querySelectorAll("[data-visite]").forEach(function(el){
+  fetch("https://lettereingioco.goatcounter.com/counter/"+encodeURIComponent(el.dataset.visite)+".json")
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){if(!d||!d.count)return;var n=String(d.count).trim();
+      var s=el.querySelector("span");
+      if(el.dataset.una&&n==="1"){el.textContent=el.dataset.una}else{s.textContent=n}
+      el.hidden=false})
+    .catch(function(){});
+});
+</script>""" if MOSTRA_VISITE else "")
+
+def visite_gioco(g):
+    if not MOSTRA_VISITE:
+        return ""
+    return (f'<p class="visite" data-visite="/giochi/{g["slug"]}/" data-una="Pagina visitata una volta" hidden>'
+            'Pagina visitata <span></span> volte</p>')
+
 def pagina(titolo, descrizione, corpo, livello=0, attivo=""):
     r = "../" * livello
     def voce(href, nome, chiave):
@@ -86,6 +108,7 @@ def pagina(titolo, descrizione, corpo, livello=0, attivo=""):
 <link rel="icon" href="{r}assets/icona.svg" type="image/svg+xml">
 <link rel="preload" href="{r}assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/stile.css?v={VERSIONE_CSS}">
+<script>window.goatcounter={{path:function(p){{return location.pathname.replace(/index[.]html$/,"")}}}}</script>
 <script data-goatcounter="https://lettereingioco.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -114,8 +137,10 @@ def pagina(titolo, descrizione, corpo, livello=0, attivo=""):
       <li><a href="https://www.instagram.com/lettereingioco/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="https://www.facebook.com/lettereingioco" target="_blank" rel="noopener">Facebook</a></li>
     </ul>
+    {VISITE_PIEDE}
   </div>
 </footer>
+{VISITE_SCRIPT}
 </body>
 </html>
 """
@@ -447,6 +472,7 @@ def pagina_gioco(g):
     <p class="dati">{dati_gioco(g)}. {escape(g["argomento"])}.</p>
     <p class="sottotitolo">{escape(g["sintesi"])}</p>
     <div class="azioni">{azioni}</div>
+    {visite_gioco(g)}
     {nota}
     <h2>Scheda didattica</h2>
     {corpo_scheda}
