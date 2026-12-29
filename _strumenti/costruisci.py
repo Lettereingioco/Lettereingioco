@@ -344,7 +344,7 @@ def blocchi_scheda(g, sc, h="h3"):
     b4 = dl([("Valutazione", escape(g.get("valutazione", ""))), ("Livelli", tab), ("Dopo il gioco", escape(sc.get("dopo", ""))),
              ("Riferimenti", escape(sc.get("riferimenti", "")))])
     return (f'<{h}>1. Carta d\'identità</{h}>{b1}<{h}>2. Progettazione</{h}>{b2}'
-            f'<{h}>3. In classe</{h}>{b3}<{h}>4. Valutazione e dopo</{h}>{b4}')
+            f'<{h}>3. In classe</{h}>{b3}<{h}>4. Valutazione e oltre</{h}>{b4}')
 
 
 def pagina_scheda(g):
